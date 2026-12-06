@@ -1,15 +1,24 @@
 {
-  "name": "Laura Sofía Rincón Villamil",
-  "discipline": "Estudiante de Cine y Televisión · Diseño Gráfico",
-  "description": "",
-  "backgroundImages": [
-    "/images/hero/hero-camera.png",
-    "/images/projects/luz-de-ensayo.png",
-    "/images/projects/entre-planos.png",
-    "/images/projects/fuera-de-campo.png"
-  ],
-  "buttons": [
-    { "label": "Ver proyectos", "target": "proyectos", "variant": "primary" },
-    { "label": "Conóceme", "target": "sobre-mi", "variant": "secondary" }
-  ]
-}
+    "name": "Laura Sofía Rincón Villamil",
+    "discipline": "Estudiante de Cine y Televisión · Diseño Gráfico",
+    "description": "Historias que se sienten, imágenes que hablan.\n\nEntre el cine, el diseño y la expresión artística, encuentro nuevas formas de explorar la creatividad y contar historias que conectan.",
+    "backgroundImages": [
+      "/images/hero/ImageLaura1.jpeg",
+      "/images/hero/ImageLaura5.jpg",
+      "/images/hero/ImageLaura4.jpeg",
+      "/images/hero/ImageLaura6.jpeg",
+      "/images/hero/ImageLaura7.jpeg"
+    ],
+    "buttons": [
+      {
+        "label": "Ver proyectos",
+        "target": "proyectos",
+        "variant": "primary"
+      },
+      {
+        "label": "Conóceme",
+        "target": "sobre-mi",
+        "variant": "secondary"
+      }
+    ]
+  }

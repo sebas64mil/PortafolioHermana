@@ -54,7 +54,10 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
   const [draft, setDraft] = useState<PortfolioContent | null>(
     () => (import.meta.env.DEV ? null : currentContent),
   )
-  const [jsonOverride, setJsonOverride] = useState<string | null>(null)
+  const [jsonOverride, setJsonOverride] = useState<{
+    section: ContentSectionKey
+    source: string
+  } | null>(null)
   const [uploadIds, setUploadIds] = useState<string[]>([])
   const [previewUrls, setPreviewUrls] = useState<Record<string, string>>({})
   const [availableImages, setAvailableImages] = useState<string[]>([])
@@ -66,7 +69,8 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
   const [error, setError] = useState(storageWarning)
   const objectUrls = useRef(new Set<string>())
   const jsonText =
-    jsonOverride ?? (draft ? JSON.stringify(draft, null, 2) : '')
+    (jsonOverride?.section === section ? jsonOverride.source : null) ??
+    (draft ? JSON.stringify(draft[section], null, 2) : '')
 
   const hasChanges =
     savedContent !== null &&
@@ -158,7 +162,9 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
     setDraft((current) =>
       current ? updateValueAtPath(current, path, value) : current,
     )
-    setJsonOverride(null)
+    setJsonOverride((currentOverride) =>
+      currentOverride?.section === path[0] ? null : currentOverride,
+    )
     setStatus('')
     setError('')
   }
@@ -348,9 +354,9 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
   }
 
   function applyJson(source: string) {
-    let importedContent: unknown
+    let importedSection: unknown
     try {
-      importedContent = JSON.parse(source) as unknown
+      importedSection = JSON.parse(source) as unknown
     } catch (parseError) {
       setError(
         `El JSON no es válido: ${getErrorMessage(parseError, 'revisa la sintaxis.')}`,
@@ -359,6 +365,12 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
       return
     }
 
+    if (!savedContent) return
+
+    const importedContent: unknown = {
+      ...savedContent,
+      [section]: importedSection,
+    }
     const validationErrors = getPortfolioContentValidationErrors(importedContent)
     if (validationErrors.length > 0) {
       setError(`No se aplicaron los cambios:\n${validationErrors.join('\n')}`)
@@ -367,11 +379,14 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
     }
 
     assertPortfolioContent(importedContent)
-    setDraft(importedContent)
+    setDraft((current) =>
+      current ? { ...current, [section]: importedContent[section] } : current,
+    )
     setJsonOverride(null)
-    setSection('site')
     setError('')
-    setStatus('JSON validado y aplicado al borrador. Guarda para conservarlo.')
+    setStatus(
+      `${section}.json validado y aplicado al borrador. Guarda para conservarlo.`,
+    )
   }
 
   async function importJsonFile(event: ChangeEvent<HTMLInputElement>) {
@@ -381,7 +396,7 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
 
     try {
       const source = await file.text()
-      setJsonOverride(source)
+      setJsonOverride({ section, source })
       applyJson(source)
     } catch (importError) {
       setError(getErrorMessage(importError, 'No se pudo leer el archivo JSON.'))
@@ -392,9 +407,11 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
   async function copyJson() {
     if (!draft) return
     try {
-      await navigator.clipboard.writeText(JSON.stringify(draft, null, 2))
+      await navigator.clipboard.writeText(
+        JSON.stringify(draft[section], null, 2),
+      )
       setError('')
-      setStatus('JSON copiado al portapapeles.')
+      setStatus(`${section}.json copiado al portapapeles.`)
     } catch (copyError) {
       setError(
         getErrorMessage(
@@ -408,20 +425,20 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
 
   function exportJson() {
     if (!draft) return
-    const blob = new Blob([JSON.stringify(draft, null, 2)], {
+    const blob = new Blob([JSON.stringify(draft[section], null, 2)], {
       type: 'application/json',
     })
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = 'laura-portfolio-content.json'
+    link.download = `${section}.json`
     link.style.display = 'none'
     document.body.append(link)
     link.click()
     link.remove()
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)
     setError('')
-    setStatus('Archivo JSON exportado.')
+    setStatus(`Archivo ${section}.json exportado.`)
   }
 
   function renderField(
@@ -803,7 +820,7 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
             <div className="editor-json__heading">
               <div>
                 <p className="editor-kicker">IMPORTAR Y EXPORTAR</p>
-                <h3 id="editor-json-title">Contenido completo en JSON</h3>
+                <h3 id="editor-json-title">JSON de {section}.json</h3>
               </div>
               <span>
                 {import.meta.env.DEV
@@ -812,19 +829,21 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
               </span>
             </div>
             <p className="editor-json__description">
-              Pega un JSON completo o impórtalo desde un archivo. Se validará antes
-              de aplicarlo al borrador.
+              Edita, importa o copia solo el JSON de esta sección. Se validará
+              antes de aplicarlo al borrador.
             </p>
             <textarea
               className="editor-json__textarea"
-              aria-label="JSON completo del portafolio"
+              aria-label={`JSON de ${section}.json`}
               spellCheck={false}
               value={jsonText}
-              onChange={(event) => setJsonOverride(event.target.value)}
+              onChange={(event) =>
+                setJsonOverride({ section, source: event.target.value })
+              }
             />
             <div className="editor-json__actions">
               <label className="editor-button editor-button--upload">
-                Importar archivo JSON
+                Importar {section}.json
                 <input
                   type="file"
                   accept="application/json,.json"
@@ -843,7 +862,7 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
                 type="button"
                 onClick={() => void copyJson()}
               >
-                Copiar JSON actual
+                Copiar {section}.json
               </button>
               <button
                 className="editor-button editor-button--quiet"

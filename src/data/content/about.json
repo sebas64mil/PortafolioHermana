@@ -1,10 +1,10 @@
 {
-  "title": "Una historia en movimiento",
-  "lead": "Estudio Cine y Televisión y complemento mi formación con Diseño Gráfico y actuación.",
+  "title": "Sobre mí",
+  "lead": "Entre historias, imágenes y expresión artística",
   "paragraphs": [
-    "Me interesan la producción audiovisual, la narrativa y el diseño. Disfruto tanto construir una imagen como trabajar frente a cámara.",
-    "Busco colaborar en proyectos donde pueda proponer ideas y aprender de otros equipos."
+    "Soy estudiante de Cine y Televisión y complemento mi formación con estudios en Diseño Gráfico y actuación. Me apasiona explorar distintas formas de expresión creativa, combinando la narrativa audiovisual, la comunicación visual y el arte de contar historias.",
+    "Me considero una persona creativa, responsable y comprometida, con sensibilidad visual, iniciativa y facilidad para trabajar en equipo. Disfruto aprender, experimentar con nuevas ideas y transformar conceptos en propuestas que transmitan emociones y conecten con las personas."
   ],
-  "portrait": "/images/profile/laura-rincon.png",
+  "portrait": "/images/profile/LauraPerfil.jpeg",
   "portraitAlt": "Laura Sofía Rincón Villamil"
 }

@@ -1,11 +1,31 @@
 {
   "title": "Herramientas",
-  "description": "Edición de imagen y sonido, y organización de proyectos.",
+  "description": "Conoce las herramientas que forman parte de mi proceso creativo y me ayudan a transformar ideas en experiencias visuales.",
   "items": [
-    { "name": "DaVinci Resolve", "symbol": "davinciResolve", "logo": "" },
-    { "name": "Adobe Premiere Pro", "symbol": "premierePro", "logo": "" },
-    { "name": "Pro Tools", "symbol": "proTools", "logo": "" },
-    { "name": "Microsoft Word", "symbol": "word", "logo": "" },
-    { "name": "Microsoft Excel", "symbol": "excel", "logo": "" }
+    {
+      "name": "DaVinci Resolve",
+      "symbol": "davinciResolve",
+      "logo": ""
+    },
+    {
+      "name": "Adobe Premiere Pro",
+      "symbol": "premierePro",
+      "logo": ""
+    },
+    {
+      "name": "Pro Tools",
+      "symbol": "proTools",
+      "logo": ""
+    },
+    {
+      "name": "Microsoft Word",
+      "symbol": "word",
+      "logo": ""
+    },
+    {
+      "name": "Microsoft Excel",
+      "symbol": "excel",
+      "logo": ""
+    }
   ]
 }
