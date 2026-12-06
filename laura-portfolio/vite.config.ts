@@ -543,6 +543,26 @@ async function handleLocalContentRequest(
   next()
 }
 
+function spaRouteFallbackPlugin(): Plugin {
+  let outputDirectory = resolve(projectRoot, 'dist')
+
+  return {
+    name: 'spa-route-fallback',
+    apply: 'build',
+    configResolved(config) {
+      outputDirectory = resolve(config.root, config.build.outDir)
+    },
+    async closeBundle() {
+      const projectsDirectory = join(outputDirectory, 'proyectos')
+      await mkdir(projectsDirectory, { recursive: true })
+      await copyFile(
+        join(outputDirectory, 'index.html'),
+        join(projectsDirectory, 'index.html'),
+      )
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), localContentEditorPlugin()],
+  plugins: [react(), localContentEditorPlugin(), spaRouteFallbackPlugin()],
 })
