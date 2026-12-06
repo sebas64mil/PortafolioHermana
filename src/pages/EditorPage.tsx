@@ -782,7 +782,10 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
               <p className="editor-kicker">CONTENIDO DEL PORTAFOLIO</p>
               <h2>{selectedSection?.label}</h2>
             </div>
-            <span>{section}.json</span>
+            <div className="editor-form__file">
+              <strong>Archivo: {section}.json</strong>
+              <code>src/data/content/{section}.json</code>
+            </div>
           </div>
 
           <div className="editor-fields">

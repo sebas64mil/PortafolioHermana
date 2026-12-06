@@ -19,11 +19,16 @@
   display: flex;
   max-width: 1440px;
   margin: 0 auto 36px;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 24px;
   border-bottom: 1px solid var(--color-primary-800);
   padding-bottom: 28px;
+}
+
+.editor-header > div {
+  min-width: 0;
 }
 
 .editor-back-link {
@@ -37,6 +42,7 @@
   color: var(--color-primary-400);
   font-family: var(--font-body);
   font-size: 10px;
+  line-height: 1.4;
   letter-spacing: 0.18em;
 }
 
@@ -50,6 +56,8 @@
 
 .editor-header h1 {
   font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 .editor-intro {
@@ -143,11 +151,16 @@
 
 .editor-form__heading {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 16px;
   border-bottom: 1px solid var(--color-primary-800);
   padding: 22px 24px;
+}
+
+.editor-form__heading > div {
+  min-width: 0;
 }
 
 .editor-form__heading .editor-kicker {
@@ -156,12 +169,24 @@
 
 .editor-form__heading h2 {
   font-size: 28px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
-.editor-form__heading > span {
+.editor-form__file {
+  display: grid;
+  min-width: 0;
+  justify-items: end;
+  gap: 4px;
   color: var(--color-neutral-500);
-  font-family: var(--font-body);
   font-size: 12px;
+  text-align: right;
+}
+
+.editor-form__file code {
+  max-width: 100%;
+  font: 11px/1.5 monospace;
+  overflow-wrap: anywhere;
 }
 
 .editor-fields {
@@ -525,6 +550,11 @@
   .editor-header {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .editor-form__file {
+    justify-items: start;
+    text-align: left;
   }
 
   .editor-field-grid {

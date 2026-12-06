@@ -69,8 +69,10 @@
 
 .hero-section h1 {
   max-width: 800px;
+  margin-bottom: var(--spacing-2);
   color: var(--color-primary-100);
   font: 700 var(--text-hero) / var(--line-hero) var(--font-display);
+  line-height: 1.2;
 }
 
 .hero-section__discipline {

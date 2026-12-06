@@ -50,6 +50,9 @@ h3,
 p {
   margin: 0;
 }
+ h1 {
+  line-height: 1.6;
+}
 
 ::selection {
   background: var(--color-primary-500);
