@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { ProjectArchiveDialog } from '../components/ui/ProjectArchiveDialog'
 import { ProjectDialog } from '../components/ui/ProjectDialog'
 import { portfolioContent } from '../data/portfolioContent'
 import { useProjectDialog } from '../hooks/useProjectDialog'
@@ -33,7 +32,6 @@ export function HomePage() {
       <FeaturedProjectsSection
         data={portfolioContent.projects}
         onSelect={dialog.openProject}
-        onExplore={dialog.openArchive}
       />
       <ToolsSection data={portfolioContent.tools} />
       <JourneySection
@@ -46,16 +44,6 @@ export function HomePage() {
           project={activeProject}
           closeLabel={portfolioContent.site.closeLabel}
           onClose={dialog.close}
-        />
-      )}
-      {dialog.isArchiveOpen && (
-        <ProjectArchiveDialog
-          projects={portfolioContent.projects.projects}
-          title={portfolioContent.projects.archiveButtonLabel}
-          closeLabel={portfolioContent.site.closeLabel}
-          actionLabel={portfolioContent.projects.cardActionLabel}
-          onClose={dialog.close}
-          onSelect={dialog.openProject}
         />
       )}
     </PortfolioLayout>

@@ -1,18 +1,16 @@
 import type { ProjectsContent } from '../types/content'
-import { Button } from '../components/ui/Button'
 import { ProjectCard } from '../components/ui/ProjectCard'
 import { SectionHeading } from '../components/ui/SectionHeading'
+import { Link } from 'react-router-dom'
 
 interface FeaturedProjectsSectionProps {
   data: ProjectsContent
   onSelect: (projectId: string) => void
-  onExplore: () => void
 }
 
 export function FeaturedProjectsSection({
   data,
   onSelect,
-  onExplore,
 }: FeaturedProjectsSectionProps) {
   return (
     <section className="page-section projects-section" id="proyectos">
@@ -21,7 +19,7 @@ export function FeaturedProjectsSection({
         description={data.description}
       />
       <div className="project-grid">
-        {data.projects.map((project) => (
+        {data.projects.slice(0, 3).map((project) => (
           <ProjectCard
             project={project}
             actionLabel={data.cardActionLabel}
@@ -31,9 +29,9 @@ export function FeaturedProjectsSection({
           />
         ))}
       </div>
-      <Button className="projects-section__explore" type="button" onClick={onExplore}>
+      <Link className="button button--primary projects-section__explore" to="/proyectos">
         {data.archiveButtonLabel}
-      </Button>
+      </Link>
     </section>
   )
 }

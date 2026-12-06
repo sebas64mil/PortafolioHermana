@@ -40,6 +40,7 @@ export interface PortfolioProject {
   number: string
   title: string
   category: string
+  role: string
   shortDescription: string
   description: string
   image: string

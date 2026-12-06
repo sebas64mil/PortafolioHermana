@@ -25,11 +25,15 @@ export function ProjectCard({
         src={project.image}
         alt={project.imageAlt}
         loading="lazy"
+        decoding="async"
       />
       <div className="project-card__shade" aria-hidden="true" />
       <div className="project-card__content">
         <div className="project-card__topline">
           <span className="project-card__number">{project.number}</span>
+          <span className="project-card__role">
+            {project.role.trim() || 'Cargo por definir'}
+          </span>
         </div>
         <div className="project-card__copy">
           <p className="project-card__category">{project.category}</p>

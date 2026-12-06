@@ -1,5 +1,12 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { HomePage } from './pages/HomePage'
+
+const ProjectsPage = lazy(() =>
+  import('./pages/ProjectsPage').then((module) => ({
+    default: module.ProjectsPage,
+  })),
+)
 
 const EditorPage = import.meta.env.DEV
   ? lazy(() =>
@@ -9,18 +16,42 @@ const EditorPage = import.meta.env.DEV
     )
   : null
 
-export default function App() {
-  if (
-    import.meta.env.DEV &&
-    window.location.pathname === '/editor' &&
-    EditorPage
-  ) {
-    return (
-      <Suspense fallback={<div className="editor-loading">Cargando editor…</div>}>
-        <EditorPage />
-      </Suspense>
-    )
-  }
+function ScrollToTop() {
+  const { pathname } = useLocation()
 
-  return <HomePage />
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  return null
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route
+          path="/proyectos"
+          element={
+            <Suspense fallback={<div className="route-loading">Cargando proyectos…</div>}>
+              <ProjectsPage />
+            </Suspense>
+          }
+        />
+        {EditorPage && (
+          <Route
+            path="/editor"
+            element={
+              <Suspense fallback={<div className="route-loading">Cargando editor…</div>}>
+                <EditorPage />
+              </Suspense>
+            }
+          />
+        )}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  )
 }

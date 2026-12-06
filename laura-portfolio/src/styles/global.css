@@ -19,6 +19,13 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+.route-loading {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  color: var(--color-primary-200);
+}
+
 button,
 a {
   font: inherit;

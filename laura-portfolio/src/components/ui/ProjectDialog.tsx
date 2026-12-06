@@ -52,6 +52,8 @@ export function ProjectDialog({
 
   useEffect(() => {
     const previousFocus = document.activeElement
+    const previousBodyOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     dialogRef.current?.focus()
 
     function handleKeyDown(event: KeyboardEvent) {
@@ -61,12 +63,18 @@ export function ProjectDialog({
     document.addEventListener('keydown', handleKeyDown)
     return () => {
       document.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = previousBodyOverflow
       if (previousFocus instanceof HTMLElement) previousFocus.focus()
     }
   }, [onClose])
 
   return (
-    <div className="dialog-backdrop" onMouseDown={onClose}>
+    <div
+      className="dialog-backdrop"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+    >
       <section
         className={`project-dialog${embedUrl ? ' project-dialog--with-video' : ''}`}
         role="dialog"
@@ -74,7 +82,7 @@ export function ProjectDialog({
         aria-labelledby="project-dialog-title"
         tabIndex={-1}
         ref={dialogRef}
-        onMouseDown={(event) => event.stopPropagation()}
+        onClick={(event) => event.stopPropagation()}
       >
         <button
           className="dialog-close"
@@ -89,6 +97,9 @@ export function ProjectDialog({
           <div className="project-dialog__body">
             <p className="project-dialog__category">{project.category}</p>
             <h2 id="project-dialog-title">{project.title}</h2>
+            <p className="project-dialog__role">
+              {project.role.trim() || 'Cargo por definir'}
+            </p>
             <p className="project-dialog__description">{project.description}</p>
           </div>
         </div>

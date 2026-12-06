@@ -1,6 +1,8 @@
+import { useRef } from 'react'
 import type { ReactNode } from 'react'
 import type { ContactContent, SiteContent } from '../types/content'
 import { Navbar } from '../components/ui/Navbar'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 
 interface PortfolioLayoutProps {
   site: SiteContent
@@ -9,12 +11,14 @@ interface PortfolioLayoutProps {
 }
 
 export function PortfolioLayout({ site, contact, children }: PortfolioLayoutProps) {
+  const mainRef = useRef<HTMLElement>(null)
   const instagram = contact.items.find((item) => item.id === 'instagram')
+  useScrollReveal(mainRef)
 
   return (
     <>
       <Navbar site={site} />
-      <main>{children}</main>
+      <main ref={mainRef}>{children}</main>
       <footer className="site-footer">
         {instagram?.value && instagram.href && (
           <a href={instagram.href} target="_blank" rel="noopener noreferrer">

@@ -90,6 +90,7 @@ function isValidPortfolioContent(value: unknown): value is PortfolioContent {
       'number',
       'title',
       'category',
+      'role',
       'shortDescription',
       'description',
       'image',
