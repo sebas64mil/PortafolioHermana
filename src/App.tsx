@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { PortfolioContentProvider } from './context/PortfolioContentProvider'
 import { HomePage } from './pages/HomePage'
+import { isLocalEditorHost } from './utils/localEditorAccess'
 
 const ProjectsPage = lazy(() =>
   import('./pages/ProjectsPage').then((module) => ({
@@ -9,11 +10,14 @@ const ProjectsPage = lazy(() =>
   })),
 )
 
-const EditorPage = lazy(() =>
-  import('./pages/EditorPage').then((module) => ({
-    default: module.EditorPage,
-  })),
-)
+const EditorPage = import.meta.env.DEV
+  ? lazy(() =>
+      import('./pages/EditorPage').then((module) => ({
+        default: module.EditorPage,
+      })),
+    )
+  : null
+const showEditorRoute = import.meta.env.DEV && isLocalEditorHost()
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -40,14 +44,16 @@ export default function App() {
               </Suspense>
             }
           />
-          <Route
-            path="/editor"
-            element={
-              <Suspense fallback={<div className="route-loading">Cargando editor…</div>}>
-                <EditorPage />
-              </Suspense>
-            }
-          />
+          {showEditorRoute && EditorPage && (
+            <Route
+              path="/editor"
+              element={
+                <Suspense fallback={<div className="route-loading">Cargando editor…</div>}>
+                  <EditorPage />
+                </Suspense>
+              }
+            />
+          )}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

@@ -22,10 +22,10 @@ El Hero alterna entre imágenes locales existentes. Los logos de herramientas se
 
 ## Editor local
 
-Abre `/editor` para administrar el contenido. En desarrollo (`npm run dev`), el editor guarda directamente los JSON en `src/data/content/` y permite subir imágenes a `public/`. En una compilación publicada, los cambios se guardan únicamente en el almacenamiento de ese navegador; exporta o copia el JSON para llevarlo al proyecto. Ese modo no puede escribir archivos del proyecto ni compartir los cambios con otros visitantes o dispositivos.
+Abre `/editor` mientras ejecutas `npm run dev` para administrar el contenido desde este equipo. El editor guarda directamente los JSON en `src/data/content/` y permite subir imágenes a `public/`. En producción, el editor y su enlace no están disponibles; cualquier visita a `/editor` vuelve a la landing.
 
-El editor permite importar y validar un JSON, editarlo en un área de texto, copiarlo o descargarlo como archivo. Las listas se pueden añadir, eliminar y reordenar. En desarrollo, las imágenes se previsualizan temporalmente y se copian a `public/` al guardar; en el modo de almacenamiento del navegador, usa rutas de imágenes que ya existan en `public/`.
+El editor permite importar y validar un JSON, editarlo en un área de texto, copiarlo o descargarlo como archivo. Las listas se pueden añadir, eliminar y reordenar. En desarrollo, las imágenes se previsualizan temporalmente y se copian a `public/` al guardar.
 
-Al iniciar el servidor de desarrollo se crea una copia local de los JSON originales en `.local-content-backup/`, ignorada por Git. **Restaurar original** recupera esa copia en desarrollo o elimina los cambios del navegador en una compilación publicada. Las imágenes subidas se guardan en la carpeta pública elegida y no se eliminan al restaurar los JSON.
+Al iniciar el servidor de desarrollo se crea una copia local de los JSON originales en `.local-content-backup/`, ignorada por Git. **Restaurar original** recupera esa copia. Las imágenes subidas se guardan en la carpeta pública elegida y no se eliminan al restaurar los JSON.
 
 Instagram, correo y teléfono se leen desde el JSON de contacto. LinkedIn y Behance no aparecen hasta que se agreguen sus enlaces reales en **Contacto y redes sociales** dentro del editor.
