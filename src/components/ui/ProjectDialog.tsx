@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { PortfolioProject } from '../../types/content'
 
 interface ProjectDialogProps {
@@ -46,6 +46,9 @@ export function ProjectDialog({
   onClose,
 }: ProjectDialogProps) {
   const dialogRef = useRef<HTMLElement>(null)
+  const [activeView, setActiveView] = useState<'description' | 'video'>(
+    'description',
+  )
   const embedUrl = project.videoUrl
     ? getProjectEmbedUrl(project.videoUrl)
     : null
@@ -76,7 +79,7 @@ export function ProjectDialog({
       }}
     >
       <section
-        className={`project-dialog${embedUrl ? ' project-dialog--with-video' : ''}`}
+        className={`project-dialog${embedUrl ? ' project-dialog--with-video' : ''}${activeView === 'video' ? ' project-dialog--video-active' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-dialog-title"
@@ -92,7 +95,34 @@ export function ProjectDialog({
         >
           ×
         </button>
-        <div className="project-dialog__details">
+        {embedUrl && (
+          <div
+            className="project-dialog__mobile-tabs"
+            role="group"
+            aria-label={`Contenido del proyecto ${project.title}`}
+          >
+            <button
+              type="button"
+              aria-pressed={activeView === 'description'}
+              aria-controls="project-dialog-description"
+              onClick={() => setActiveView('description')}
+            >
+              Descripción
+            </button>
+            <button
+              type="button"
+              aria-pressed={activeView === 'video'}
+              aria-controls="project-dialog-video"
+              onClick={() => setActiveView('video')}
+            >
+              Video
+            </button>
+          </div>
+        )}
+        <div
+          className="project-dialog__details"
+          id="project-dialog-description"
+        >
           <img className="project-dialog__image" src={project.image} alt={project.imageAlt} />
           <div className="project-dialog__body">
             <p className="project-dialog__category">{project.category}</p>
@@ -104,7 +134,7 @@ export function ProjectDialog({
           </div>
         </div>
         {embedUrl && (
-          <div className="project-dialog__video">
+          <div className="project-dialog__video" id="project-dialog-video">
             <iframe
               src={embedUrl}
               title={`Video del proyecto ${project.title}`}
