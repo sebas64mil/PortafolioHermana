@@ -1,4 +1,5 @@
 import type { AboutContent } from '../types/content'
+import { BackgroundPattern } from '../components/graphics/BackgroundPattern'
 import { SectionHeading } from '../components/ui/SectionHeading'
 
 interface AboutSectionProps {
@@ -8,6 +9,7 @@ interface AboutSectionProps {
 export function AboutSection({ data }: AboutSectionProps) {
   return (
     <section className="page-section about-section" id="sobre-mi">
+      <BackgroundPattern />
       <div className="about-section__image-wrap">
         <img src={data.portrait} alt={data.portraitAlt} loading="lazy" />
         <p>{data.caption}</p>

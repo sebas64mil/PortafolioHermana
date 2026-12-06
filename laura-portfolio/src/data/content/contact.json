@@ -2,34 +2,55 @@
   "eyebrow": "05 / CONTACTO",
   "title": "Hablemos",
   "description": "¿Tienes una idea o un proyecto en mente? Me encantará conversar.",
+  "unavailableLinkLabel": "Enlace no configurado",
   "items": [
-    {
-      "id": "email-main",
-      "label": "Correo",
-      "value": "laurasorivi@gmail.com",
-      "href": "mailto:laurasorivi@gmail.com",
-      "icon": "/logos/social/gmail.svg"
-    },
-    {
-      "id": "email-alternative",
-      "label": "Correo",
-      "value": "rincon.laura.cbru@gmail.com",
-      "href": "mailto:rincon.laura.cbru@gmail.com",
-      "icon": "/logos/social/gmail.svg"
-    },
     {
       "id": "instagram",
       "label": "Instagram",
       "value": "@lauris.13",
       "href": "https://www.instagram.com/lauris.13/",
-      "icon": "/logos/social/instagram.svg"
+      "icon": "/logos/social/instagram.svg",
+      "group": "social"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "value": "",
+      "href": "",
+      "icon": "",
+      "group": "social"
+    },
+    {
+      "id": "behance",
+      "label": "Behance",
+      "value": "",
+      "href": "",
+      "icon": "",
+      "group": "social"
+    },
+    {
+      "id": "email-main",
+      "label": "Correo electrónico",
+      "value": "laurasorivi@gmail.com",
+      "href": "mailto:laurasorivi@gmail.com",
+      "icon": "/logos/social/gmail.svg",
+      "group": "social"
+    },
+    {
+      "id": "email-alternative",
+      "label": "Correo alternativo",
+      "value": "rincon.laura.cbru@gmail.com",
+      "href": "mailto:rincon.laura.cbru@gmail.com",
+      "icon": "/logos/social/gmail.svg",
+      "group": "direct"
     },
     {
       "id": "phone",
       "label": "Teléfono",
       "value": "+57 301 468 4800",
       "href": "tel:+573014684800",
-      "icon": "/icons/phone.svg"
+      "icon": "/icons/phone.svg",
+      "group": "direct"
     }
   ]
 }

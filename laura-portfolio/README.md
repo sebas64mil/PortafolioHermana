@@ -18,4 +18,12 @@ Los tipos están en `src/types/content.ts`. `src/data/portfolioContent.ts` reún
 
 Los recursos visuales originales de Figma se sirven directamente desde `public/` con rutas como `/images/projects/luz-de-ensayo.png`. Los tokens y estilos están en `src/styles/`.
 
-El proyecto queda preparado para un futuro editor local; el editor todavía no está implementado.
+## Editor local
+
+Ejecuta `npm run dev` y abre `/editor` para administrar el contenido. El editor solo se habilita con el servidor de desarrollo de Vite; no hay autenticación ni API habilitada en producción.
+
+Los cambios guardados escriben los JSON existentes en `src/data/content/`. Las imágenes se seleccionan desde el equipo, se previsualizan temporalmente en el navegador y se copian a `public/` al guardar el contenido; no se convierten en Base64. Por esta razón, el editor requiere permisos de escritura en la carpeta del proyecto.
+
+Al iniciar el servidor por primera vez se crea una copia local de los JSON originales en `.local-content-backup/`, ignorada por Git. El botón **Restaurar original** recupera esa copia. Las imágenes subidas se guardan en la carpeta pública elegida y no se eliminan al restaurar los JSON.
+
+Instagram y el correo principal usan los datos ya existentes. LinkedIn y Behance quedan deshabilitados hasta que se agreguen sus enlaces reales en **Contacto y redes sociales** dentro del editor.

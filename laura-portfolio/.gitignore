@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 *.local
+.local-content-backup
+.local-content-staging
 
 # Editor directories and files
 .vscode/*

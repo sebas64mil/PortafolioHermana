@@ -1,4 +1,4 @@
-import type { PortfolioContent } from '../../types/content'
+import type { PortfolioContent } from '../../types/content.js'
 
 type RecordValue = Record<string, unknown>
 
@@ -33,6 +33,14 @@ function hasObjectArray(
   )
 }
 
+function hasUniqueStringIds(value: unknown, field: string): boolean {
+  if (!isRecord(value) || !Array.isArray(value[field])) return false
+  const ids = value[field].map((item: unknown) =>
+    isRecord(item) && typeof item.id === 'string' ? item.id.trim() : '',
+  )
+  return ids.every(Boolean) && new Set(ids).size === ids.length
+}
+
 function isValidPortfolioContent(value: unknown): value is PortfolioContent {
   if (!isRecord(value)) return false
 
@@ -49,12 +57,21 @@ function isValidPortfolioContent(value: unknown): value is PortfolioContent {
       'wordmark',
       'navigationLabel',
       'closeLabel',
+      'editorLabel',
+      'editorPath',
       'footer',
       'backToTop',
     ]) &&
     hasObjectArray(site, 'navigation', ['label', 'target']) &&
     hasStrings(hero, ['eyebrow', 'name', 'discipline', 'frameCaption', 'backgroundImage']) &&
     hasObjectArray(hero, 'buttons', ['label', 'target', 'variant']) &&
+    isRecord(hero) &&
+    Array.isArray(hero.buttons) &&
+    hero.buttons.every(
+      (button: unknown) =>
+        isRecord(button) &&
+        (button.variant === 'primary' || button.variant === 'secondary'),
+    ) &&
     hasStrings(about, ['eyebrow', 'title', 'lead', 'portrait', 'portraitAlt', 'caption']) &&
     hasStringArray(about, 'paragraphs') &&
     hasStrings(projects, [
@@ -76,6 +93,12 @@ function isValidPortfolioContent(value: unknown): value is PortfolioContent {
       'image',
       'imageAlt',
     ]) &&
+    isRecord(projects) &&
+    Array.isArray(projects.projects) &&
+    projects.projects.every(
+      (project: unknown) => isRecord(project) && typeof project.concept === 'boolean',
+    ) &&
+    hasUniqueStringIds(projects, 'projects') &&
     hasStrings(tools, ['eyebrow', 'title', 'description']) &&
     hasObjectArray(tools, 'items', ['name', 'logo']) &&
     hasStrings(experience, ['eyebrow', 'title', 'description']) &&
@@ -94,14 +117,27 @@ function isValidPortfolioContent(value: unknown): value is PortfolioContent {
       'description',
       'typeLabel',
     ]) &&
-    hasStrings(contact, ['eyebrow', 'title', 'description']) &&
+    hasStrings(contact, [
+      'eyebrow',
+      'title',
+      'description',
+      'unavailableLinkLabel',
+    ]) &&
     hasObjectArray(contact, 'items', [
       'id',
       'label',
       'value',
       'href',
       'icon',
-    ])
+      'group',
+    ]) &&
+    isRecord(contact) &&
+    Array.isArray(contact.items) &&
+    contact.items.every(
+      (item: unknown) =>
+        isRecord(item) && (item.group === 'social' || item.group === 'direct'),
+    ) &&
+    hasUniqueStringIds(contact, 'items')
   )
 }
 

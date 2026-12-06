@@ -7,6 +7,8 @@
   "wordmark": "LAURA RINCÓN",
   "navigationLabel": "Navegación principal",
   "closeLabel": "Cerrar",
+  "editorLabel": "Editor local",
+  "editorPath": "/editor",
   "navigation": [
     { "label": "Sobre mí", "target": "sobre-mi" },
     { "label": "Proyectos", "target": "proyectos" },

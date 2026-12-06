@@ -12,6 +12,8 @@ export interface SiteContent {
   wordmark: string
   navigationLabel: string
   closeLabel: string
+  editorLabel: string
+  editorPath: string
   navigation: NavigationItem[]
   footer: string
   backToTop: string
@@ -101,12 +103,14 @@ export interface ContactContent {
   eyebrow: string
   title: string
   description: string
+  unavailableLinkLabel: string
   items: Array<{
     id: string
     label: string
     value: string
     href: string
     icon: string
+    group: 'social' | 'direct'
   }>
 }
 

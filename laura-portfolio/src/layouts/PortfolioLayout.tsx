@@ -15,6 +15,11 @@ export function PortfolioLayout({ site, children }: PortfolioLayoutProps) {
       <footer className="site-footer">
         <p>{site.footer}</p>
         <a href="#inicio">{site.backToTop}<span aria-hidden="true"> ↑</span></a>
+        {import.meta.env.DEV && (
+          <a className="site-footer__editor" href={site.editorPath}>
+            {site.editorLabel}
+          </a>
+        )}
         <small>© {site.name}</small>
       </footer>
     </>
