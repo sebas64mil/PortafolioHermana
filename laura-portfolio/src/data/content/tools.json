@@ -1,0 +1,12 @@
+{
+  "eyebrow": "03 / EL EQUIPO",
+  "title": "Herramientas",
+  "description": "Edición de imagen y sonido, y organización de proyectos.",
+  "items": [
+    { "name": "DaVinci Resolve", "logo": "/logos/tools/davinci-resolve.png" },
+    { "name": "Adobe Premiere Pro", "logo": "/logos/tools/adobe-premiere-pro.png" },
+    { "name": "Pro Tools", "logo": "/logos/tools/pro-tools.png" },
+    { "name": "Microsoft Word", "logo": "/logos/tools/microsoft-word.png" },
+    { "name": "Microsoft Excel", "logo": "/logos/tools/microsoft-excel.png" }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "eyebrow": "05 / CONTACTO",
+  "title": "Hablemos",
+  "description": "¿Tienes una idea o un proyecto en mente? Me encantará conversar.",
+  "items": [
+    {
+      "id": "email-main",
+      "label": "Correo",
+      "value": "laurasorivi@gmail.com",
+      "href": "mailto:laurasorivi@gmail.com",
+      "icon": "/logos/social/gmail.svg"
+    },
+    {
+      "id": "email-alternative",
+      "label": "Correo",
+      "value": "rincon.laura.cbru@gmail.com",
+      "href": "mailto:rincon.laura.cbru@gmail.com",
+      "icon": "/logos/social/gmail.svg"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "value": "@lauris.13",
+      "href": "https://www.instagram.com/lauris.13/",
+      "icon": "/logos/social/instagram.svg"
+    },
+    {
+      "id": "phone",
+      "label": "Teléfono",
+      "value": "+57 301 468 4800",
+      "href": "tel:+573014684800",
+      "icon": "/icons/phone.svg"
+    }
+  ]
+}

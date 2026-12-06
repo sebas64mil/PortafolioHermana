@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "title": "Cine y Televisión",
+      "organization": "Universidad Jorge Tadeo Lozano",
+      "period": "Sexto semestre",
+      "description": "Formación en Cine y Televisión.",
+      "typeLabel": "Formación"
+    },
+    {
+      "title": "Diseño Gráfico",
+      "organization": "Universidad Jorge Tadeo Lozano",
+      "period": "Segundo semestre",
+      "description": "Formación complementaria en Diseño Gráfico.",
+      "typeLabel": "Formación"
+    },
+    {
+      "title": "Formación en actuación",
+      "organization": "Aras La Academia",
+      "period": "Marzo 2022 – noviembre 2024",
+      "description": "Formación en actuación.",
+      "typeLabel": "Formación"
+    }
+  ]
+}

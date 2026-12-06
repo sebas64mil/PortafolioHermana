@@ -5,10 +5,13 @@ export interface NavigationItem {
 
 export interface SiteContent {
   name: string
+  metaTitle: string
   description: string
   language: string
   monogram: string
   wordmark: string
+  navigationLabel: string
+  closeLabel: string
   navigation: NavigationItem[]
   footer: string
   backToTop: string
@@ -54,6 +57,7 @@ export interface ProjectsContent {
   title: string
   description: string
   conceptNotice: string
+  conceptLabel: string
   cardActionLabel: string
   archiveButtonLabel: string
   projects: PortfolioProject[]
@@ -79,6 +83,7 @@ export interface ExperienceContent {
     location: string
     period: string
     description: string
+    typeLabel: string
   }>
 }
 
@@ -88,6 +93,7 @@ export interface EducationContent {
     organization: string
     period: string
     description: string
+    typeLabel: string
   }>
 }
 

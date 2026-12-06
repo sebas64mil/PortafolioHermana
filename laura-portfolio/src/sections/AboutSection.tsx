@@ -1,0 +1,26 @@
+import type { AboutContent } from '../types/content'
+import { SectionHeading } from '../components/ui/SectionHeading'
+
+interface AboutSectionProps {
+  data: AboutContent
+}
+
+export function AboutSection({ data }: AboutSectionProps) {
+  return (
+    <section className="page-section about-section" id="sobre-mi">
+      <div className="about-section__image-wrap">
+        <img src={data.portrait} alt={data.portraitAlt} loading="lazy" />
+        <p>{data.caption}</p>
+      </div>
+      <div className="about-section__copy">
+        <SectionHeading eyebrow={data.eyebrow} title={data.title} />
+        <p className="about-section__lead">{data.lead}</p>
+        {data.paragraphs.map((paragraph) => (
+          <p className="about-section__paragraph" key={paragraph}>
+            {paragraph}
+          </p>
+        ))}
+      </div>
+    </section>
+  )
+}

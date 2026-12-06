@@ -1,0 +1,28 @@
+@font-face {
+  font-family: Quicksand;
+  src: url('/fonts/quicksand-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Tangerine;
+  src: url('/fonts/tangerine-bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --font-body: Quicksand, Arial, sans-serif;
+  --font-display: Tangerine, Georgia, serif;
+  --text-body: 14px;
+  --line-body: 21px;
+  --text-label: 11px;
+  --tracking-label: 1.6px;
+  --text-section: 70px;
+  --line-section: 64px;
+  --text-hero: clamp(72px, 8vw, 112px);
+  --line-hero: 0.88;
+}

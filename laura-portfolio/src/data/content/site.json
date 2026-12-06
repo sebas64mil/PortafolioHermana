@@ -1,0 +1,19 @@
+{
+  "name": "Laura Sofía Rincón Villamil",
+  "metaTitle": "Laura Sofía Rincón Villamil — Portafolio",
+  "description": "Portafolio profesional de Laura Sofía Rincón Villamil: cine, televisión, diseño gráfico y creación audiovisual.",
+  "language": "es",
+  "monogram": "LR",
+  "wordmark": "LAURA RINCÓN",
+  "navigationLabel": "Navegación principal",
+  "closeLabel": "Cerrar",
+  "navigation": [
+    { "label": "Sobre mí", "target": "sobre-mi" },
+    { "label": "Proyectos", "target": "proyectos" },
+    { "label": "Herramientas", "target": "herramientas" },
+    { "label": "Trayectoria", "target": "trayectoria" },
+    { "label": "Contacto", "target": "contacto" }
+  ],
+  "footer": "Cine, televisión y creación visual.",
+  "backToTop": "Volver al inicio"
+}
