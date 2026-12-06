@@ -45,9 +45,10 @@
   text-decoration: none;
 }
 
-.brand__monogram {
-  color: var(--color-primary-300);
-  font: 700 42px/0.8 var(--font-display);
+.brand__logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
 }
 
 .site-nav {
@@ -121,6 +122,10 @@
   color: var(--color-background);
 }
 
+.button--primary:hover {
+  color: #fff;
+}
+
 .button::before {
   position: absolute;
   z-index: -1;
@@ -153,8 +158,8 @@
 .button--secondary::before {
   background: linear-gradient(
     135deg,
-    rgb(212 188 144 / 17%),
-    rgb(198 166 107 / 7%)
+    rgb(208 167 186 / 17%),
+    rgb(173 105 137 / 7%)
   );
 }
 
@@ -225,7 +230,7 @@
   width: fit-content;
   align-items: center;
   padding: 6px 10px;
-  border: 1px solid rgb(212 188 144 / 42%);
+  border: 1px solid rgb(208 167 186 / 42%);
   border-radius: 999px;
   background: rgb(8 8 8 / 78%);
   color: var(--color-primary-100);
@@ -403,7 +408,7 @@
   border: var(--border-subtle);
   border-radius: var(--radius-medium);
   background:
-    radial-gradient(ellipse at top right, rgb(212 188 144 / 9%), transparent 58%),
+    radial-gradient(ellipse at top right, rgb(208 167 186 / 9%), transparent 58%),
     var(--color-background);
 }
 
@@ -528,6 +533,11 @@
   background: var(--color-accent-soft);
 }
 
+.contact-card:hover .contact-card__icon,
+.contact-card:focus-visible .contact-card__icon {
+  color: #fff;
+}
+
 .contact-card__icon {
   width: 28px;
   height: 28px;
@@ -577,7 +587,7 @@
   overflow: hidden;
   border: 1px solid var(--color-primary-800);
   border-radius: 50%;
-  background: linear-gradient(145deg, rgb(212 188 144 / 15%), #060606);
+  background: linear-gradient(145deg, rgb(208 167 186 / 15%), #060606);
   color: var(--color-primary-200);
   cursor: pointer;
   isolation: isolate;
@@ -585,6 +595,11 @@
   transition:
     border-color 160ms ease,
     color 160ms ease;
+}
+
+.social-links__button:hover,
+.social-links__button:focus-visible {
+  color: #fff;
 }
 
 .social-links__button::before {
@@ -660,7 +675,6 @@
 
 .social-links__button:hover {
   border-color: var(--color-primary-300);
-  color: var(--color-background);
 }
 
 .social-links__button:focus-visible {
@@ -698,8 +712,9 @@
     padding: 8px 24px;
   }
 
-  .brand__monogram {
-    font-size: 36px;
+  .brand__logo {
+    width: 52px;
+    height: 52px;
   }
 
   .site-nav {

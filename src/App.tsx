@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { PortfolioContentProvider } from './context/PortfolioContentProvider'
 import { HomePage } from './pages/HomePage'
 
 const ProjectsPage = lazy(() =>
@@ -8,13 +9,11 @@ const ProjectsPage = lazy(() =>
   })),
 )
 
-const EditorPage = import.meta.env.DEV
-  ? lazy(() =>
-      import('./pages/EditorPage').then((module) => ({
-        default: module.EditorPage,
-      })),
-    )
-  : null
+const EditorPage = lazy(() =>
+  import('./pages/EditorPage').then((module) => ({
+    default: module.EditorPage,
+  })),
+)
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -28,19 +27,19 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route
-          path="/proyectos"
-          element={
-            <Suspense fallback={<div className="route-loading">Cargando proyectos…</div>}>
-              <ProjectsPage />
-            </Suspense>
-          }
-        />
-        {EditorPage && (
+    <PortfolioContentProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route
+            path="/proyectos"
+            element={
+              <Suspense fallback={<div className="route-loading">Cargando proyectos…</div>}>
+                <ProjectsPage />
+              </Suspense>
+            }
+          />
           <Route
             path="/editor"
             element={
@@ -49,9 +48,9 @@ export default function App() {
               </Suspense>
             }
           />
-        )}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </PortfolioContentProvider>
   )
 }

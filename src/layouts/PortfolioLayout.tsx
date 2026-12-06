@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import type { ContactContent, SiteContent } from '../types/content'
 import { Navbar } from '../components/ui/Navbar'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import { Link } from 'react-router-dom'
 
 interface PortfolioLayoutProps {
   site: SiteContent
@@ -26,6 +27,7 @@ export function PortfolioLayout({ site, contact, children }: PortfolioLayoutProp
           </a>
         )}
         <p>{site.footer}</p>
+        <Link to="/editor">Editar contenido</Link>
       </footer>
     </>
   )

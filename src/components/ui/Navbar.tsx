@@ -1,6 +1,6 @@
 import type { SiteContent } from '../../types/content'
 import { useScrollDirection } from '../../hooks/useScrollDirection'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useMatch } from 'react-router-dom'
 
 interface NavbarProps {
   site: SiteContent
@@ -8,8 +8,7 @@ interface NavbarProps {
 
 export function Navbar({ site }: NavbarProps) {
   const { isAtTop, isVisible } = useScrollDirection()
-  const { pathname } = useLocation()
-  const isProjectsPage = pathname === '/proyectos'
+  const isProjectsPage = useMatch('/proyectos') !== null
   const stateClass = isAtTop ? 'is-at-top' : 'is-scrolled'
 
   return (
@@ -23,7 +22,11 @@ export function Navbar({ site }: NavbarProps) {
         to={isProjectsPage ? '/' : '/#inicio'}
         aria-label={site.name}
       >
-        <span className="brand__monogram">{site.monogram}</span>
+        <img
+          className="brand__logo"
+          src="/images/profile/LogoHermana.png"
+          alt=""
+        />
       </Link>
       {isProjectsPage ? (
         <Link className="button button--primary navbar__projects-button" to="/">

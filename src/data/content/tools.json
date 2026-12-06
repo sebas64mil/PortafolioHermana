@@ -2,10 +2,10 @@
   "title": "Herramientas",
   "description": "Edición de imagen y sonido, y organización de proyectos.",
   "items": [
-    { "name": "DaVinci Resolve", "symbol": "davinciResolve" },
-    { "name": "Adobe Premiere Pro", "symbol": "premierePro" },
-    { "name": "Pro Tools", "symbol": "proTools" },
-    { "name": "Microsoft Word", "symbol": "word" },
-    { "name": "Microsoft Excel", "symbol": "excel" }
+    { "name": "DaVinci Resolve", "symbol": "davinciResolve", "logo": "" },
+    { "name": "Adobe Premiere Pro", "symbol": "premierePro", "logo": "" },
+    { "name": "Pro Tools", "symbol": "proTools", "logo": "" },
+    { "name": "Microsoft Word", "symbol": "word", "logo": "" },
+    { "name": "Microsoft Excel", "symbol": "excel", "logo": "" }
   ]
 }

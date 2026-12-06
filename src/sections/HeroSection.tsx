@@ -63,6 +63,9 @@ export function HeroSection({ data }: HeroSectionProps) {
       <div className="hero-section__content">
         <h1>{data.name}</h1>
         <p className="hero-section__discipline">{data.discipline}</p>
+        {data.description && (
+          <p className="hero-section__description">{data.description}</p>
+        )}
         <div className="hero-section__actions">
           {data.buttons.map((button) => (
             <Button

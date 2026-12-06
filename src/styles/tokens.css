@@ -1,18 +1,18 @@
 :root {
   color-scheme: dark;
   --color-background: #060606;
-  --color-primary-100: #f1e9da;
-  --color-primary-200: #e3d3b5;
-  --color-primary-300: #d4bc90;
-  --color-primary-400: #c6a66b;
-  --color-primary-500: #bb954e;
-  --color-primary-600: #a37f3f;
-  --color-primary-700: #866933;
-  --color-primary-800: #695228;
+  --color-primary-100: #f2e8ed;
+  --color-primary-200: #e7d1dc;
+  --color-primary-300: #d0a7ba;
+  --color-primary-400: #ad6989;
+  --color-primary-500: #8c3b61;
+  --color-primary-600: #763250;
+  --color-primary-700: #602941;
+  --color-primary-800: #492032;
   --color-neutral-200: #cdcdcd;
   --color-neutral-500: #787878;
   --color-neutral-700: #3f3f3f;
-  --color-accent-soft: rgb(198 166 107 / 10%);
+  --color-accent-soft: rgb(173 105 137 / 10%);
   --spacing-1: 4px;
   --spacing-2: 8px;
   --spacing-3: 12px;

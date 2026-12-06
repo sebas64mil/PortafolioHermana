@@ -10,7 +10,7 @@
   min-height: 100vh;
   padding: clamp(24px, 5vw, 72px);
   background:
-    radial-gradient(ellipse at 82% 0%, rgb(212 188 144 / 7%), transparent 42%),
+    radial-gradient(ellipse at 82% 0%, rgb(208 167 186 / 7%), transparent 42%),
     var(--color-background);
   color: var(--color-primary-100);
 }
@@ -80,6 +80,7 @@
   padding: 12px 16px;
   color: var(--color-primary-200);
   font-size: 13px;
+  white-space: pre-line;
 }
 
 .editor-message.is-error,
@@ -123,7 +124,7 @@
 .editor-nav button:hover,
 .editor-nav button.is-active {
   border-color: var(--color-primary-800);
-  background: rgb(212 188 144 / 6%);
+  background: rgb(208 167 186 / 6%);
   color: var(--color-primary-200);
 }
 
@@ -238,8 +239,65 @@
   display: grid;
   min-width: 0;
   gap: 12px;
-  border-bottom: 1px solid rgb(212 188 144 / 16%);
+  border-bottom: 1px solid rgb(208 167 186 / 16%);
   padding-bottom: 16px;
+}
+
+.editor-array__controls,
+.editor-json__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.editor-json {
+  display: grid;
+  gap: 14px;
+  border-top: 1px solid var(--color-primary-800);
+  padding: 22px 24px;
+}
+
+.editor-json__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.editor-json__heading h3 {
+  color: var(--color-primary-100);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.editor-json__heading > span,
+.editor-json__description {
+  color: var(--color-neutral-500);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.editor-json__textarea {
+  width: 100%;
+  min-height: 320px;
+  border: 1px solid var(--color-primary-800);
+  border-radius: 2px;
+  padding: 14px;
+  background: #090807;
+  color: var(--color-primary-100);
+  font: 12px/1.6 monospace;
+  resize: vertical;
+  tab-size: 2;
+}
+
+.editor-json__textarea:focus {
+  outline: 1px solid var(--color-primary-300);
+  border-color: var(--color-primary-300);
+}
+
+.editor-json__actions {
+  align-items: center;
 }
 
 .editor-checkbox {
@@ -274,6 +332,93 @@
   line-height: 1.5;
 }
 
+.editor-image-picker {
+  display: grid;
+  width: 100%;
+  gap: 12px;
+  border: 1px solid var(--color-primary-800);
+  padding: 14px;
+  background: #090807;
+}
+
+.editor-image-picker__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--color-primary-200);
+  font-size: 12px;
+}
+
+.editor-image-picker__search {
+  display: grid;
+  gap: 6px;
+  color: var(--color-neutral-500);
+  font-size: 11px;
+}
+
+.editor-image-picker__search input {
+  min-width: 0;
+  border: 1px solid var(--color-primary-800);
+  padding: 9px 10px;
+  background: #090807;
+  color: var(--color-primary-100);
+  font: inherit;
+}
+
+.editor-image-picker__search input:focus {
+  outline: 1px solid var(--color-primary-300);
+  border-color: var(--color-primary-300);
+}
+
+.editor-image-picker__grid {
+  display: grid;
+  max-height: 360px;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+  overflow: auto;
+}
+
+.editor-image-picker__option {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 6px;
+  border: 1px solid var(--color-primary-800);
+  padding: 6px;
+  background: #0e0c0b;
+  color: var(--color-neutral-500);
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  text-align: left;
+}
+
+.editor-image-picker__option:hover,
+.editor-image-picker__option[aria-pressed='true'] {
+  border-color: var(--color-primary-300);
+  color: var(--color-primary-200);
+}
+
+.editor-image-picker__option img {
+  width: 100%;
+  height: 82px;
+  border: 0;
+  background: #090807;
+  object-fit: contain;
+}
+
+.editor-image-picker__option span {
+  overflow-wrap: anywhere;
+}
+
+.editor-image-picker__empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-neutral-500);
+  font-size: 12px;
+}
+
 .editor-button {
   display: inline-flex;
   min-height: 40px;
@@ -295,7 +440,7 @@
 
 .editor-button:hover:not(:disabled) {
   border-color: var(--color-primary-300);
-  background: rgb(212 188 144 / 8%);
+  background: rgb(208 167 186 / 8%);
 }
 
 .editor-button:disabled {
@@ -387,8 +532,14 @@
   }
 
   .editor-form__heading,
-  .editor-fields {
+  .editor-fields,
+  .editor-json {
     padding: 18px;
+  }
+
+  .editor-json__heading {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .editor-actions {

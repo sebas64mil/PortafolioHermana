@@ -29,11 +29,15 @@ export function ToolsSection({ data }: ToolsSectionProps) {
           const Icon = toolIcons[item.symbol]
           return (
             <div className="tool-item" key={item.name}>
-              <Icon
-                className="tool-item__icon"
-                aria-hidden="true"
-                focusable="false"
-              />
+              {item.logo ? (
+                <img className="tool-item__icon" src={item.logo} alt="" />
+              ) : (
+                <Icon
+                  className="tool-item__icon"
+                  aria-hidden="true"
+                  focusable="false"
+                />
+              )}
               <span>{item.name}</span>
             </div>
           )

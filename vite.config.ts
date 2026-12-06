@@ -2,13 +2,14 @@ import { randomUUID } from 'node:crypto'
 import {
   copyFile,
   mkdir,
+  readdir,
   readFile,
   rename,
   unlink,
   writeFile,
 } from 'node:fs/promises'
 import { constants as fsConstants } from 'node:fs'
-import { basename, join, parse, resolve } from 'node:path'
+import { basename, extname, join, parse, relative, resolve, sep } from 'node:path'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
@@ -44,6 +45,14 @@ const imageExtensions: Record<string, string> = {
   'image/png': '.png',
   'image/webp': '.webp',
 }
+const selectableImageExtensions = new Set([
+  '.gif',
+  '.jpeg',
+  '.jpg',
+  '.png',
+  '.svg',
+  '.webp',
+])
 const imageFields = new Set([
   'backgroundImages',
   'backgroundImage',
@@ -102,9 +111,11 @@ function assertValidPortfolioContent(
 ): asserts value is PortfolioContent {
   try {
     assertPortfolioContent(value)
-  } catch {
+  } catch (error) {
     throw new LocalApiError(
-      'La estructura del contenido no es válida. Revisa los campos obligatorios.',
+      error instanceof Error
+        ? error.message
+        : 'La estructura del contenido no es válida. Revisa los campos obligatorios.',
       400,
     )
   }
@@ -193,6 +204,41 @@ async function readContent(): Promise<PortfolioContent> {
   const content: unknown = Object.fromEntries(entries)
   assertPortfolioContent(content)
   return content
+}
+
+async function listPublicImages(): Promise<string[]> {
+  const imagePaths: string[] = []
+
+  async function visitDirectory(directory: string): Promise<void> {
+    let entries
+    try {
+      entries = await readdir(directory, { withFileTypes: true })
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return
+      throw error
+    }
+
+    for (const entry of entries) {
+      const filePath = join(directory, entry.name)
+      if (entry.isDirectory()) {
+        await visitDirectory(filePath)
+      } else if (
+        entry.isFile() &&
+        selectableImageExtensions.has(extname(entry.name).toLowerCase())
+      ) {
+        const publicPath = relative(resolve(projectRoot, 'public'), filePath)
+          .split(sep)
+          .join('/')
+        imagePaths.push(`/${publicPath}`)
+      }
+    }
+  }
+
+  for (const bucket of ['images', 'logos', 'icons']) {
+    await visitDirectory(resolve(projectRoot, 'public', bucket))
+  }
+
+  return imagePaths.sort((left, right) => left.localeCompare(right))
 }
 
 function validateContentReferences(value: unknown, key = ''): void {
@@ -411,7 +457,15 @@ function localContentEditorPlugin(): Plugin {
     async configureServer(server) {
       await ensureOriginalBackup()
 
-      server.middlewares.use('/api/local-content', (request, response, next) => {
+      server.middlewares.use((request, response, next) => {
+        const pathname = new URL(request.url ?? '/', 'http://localhost').pathname
+        if (
+          pathname !== '/api/local-content' &&
+          !pathname.startsWith('/api/local-content/')
+        ) {
+          next()
+          return
+        }
         void handleLocalContentRequest(request, response, next).catch((error: unknown) => {
           if (error instanceof LocalApiError) {
             sendJson(response, error.statusCode, { error: error.message })
@@ -436,14 +490,21 @@ async function handleLocalContentRequest(
   }
 
   const url = new URL(request.url ?? '/', 'http://localhost')
+  const routePath =
+    url.pathname.replace(/^\/api\/local-content(?=\/|$)/, '') || '/'
   const method = request.method ?? 'GET'
 
-  if (url.pathname === '/' && method === 'GET') {
+  if (routePath === '/' && method === 'GET') {
     sendJson(response, 200, { content: await readContent() })
     return
   }
 
-  if (url.pathname === '/image' && method === 'PUT') {
+  if (routePath === '/images' && method === 'GET') {
+    sendJson(response, 200, { images: await listPublicImages() })
+    return
+  }
+
+  if (routePath === '/image' && method === 'PUT') {
     const bucket = url.searchParams.get('bucket')
     const contentType = request.headers['content-type']?.split(';')[0]?.toLowerCase()
     const extension = contentType ? imageExtensions[contentType] : undefined
@@ -484,7 +545,7 @@ async function handleLocalContentRequest(
     return
   }
 
-  if (url.pathname === '/save' && method === 'POST') {
+  if (routePath === '/save' && method === 'POST') {
     const body = await readJsonBody(request)
     if (!isRecord(body) || !isRecord(body.content)) {
       throw new LocalApiError('Falta el contenido que se quiere guardar.', 400)
@@ -524,12 +585,12 @@ async function handleLocalContentRequest(
   }
 
   if (
-    (url.pathname === '/discard' || url.pathname === '/reset') &&
+    (routePath === '/discard' || routePath === '/reset') &&
     method === 'POST'
   ) {
     const body = await readJsonBody(request)
     const uploadIds = await listUploadIds(body)
-    if (url.pathname === '/reset') {
+    if (routePath === '/reset') {
       const content = await restoreOriginalContent()
       await removeStagedUploads(uploadIds)
       sendJson(response, 200, { content })
@@ -553,12 +614,14 @@ function spaRouteFallbackPlugin(): Plugin {
       outputDirectory = resolve(config.root, config.build.outDir)
     },
     async closeBundle() {
-      const projectsDirectory = join(outputDirectory, 'proyectos')
-      await mkdir(projectsDirectory, { recursive: true })
-      await copyFile(
-        join(outputDirectory, 'index.html'),
-        join(projectsDirectory, 'index.html'),
-      )
+      for (const route of ['proyectos', 'editor']) {
+        const routeDirectory = join(outputDirectory, route)
+        await mkdir(routeDirectory, { recursive: true })
+        await copyFile(
+          join(outputDirectory, 'index.html'),
+          join(routeDirectory, 'index.html'),
+        )
+      }
     },
   }
 }

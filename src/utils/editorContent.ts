@@ -57,7 +57,8 @@ const fieldLabels: Record<string, string> = {
   id: 'Identificador',
   value: 'Valor o usuario',
   href: 'Enlace',
-  symbol: 'Logo de herramienta',
+  symbol: 'Icono predeterminado',
+  logo: 'Logo personalizado',
   footer: 'Texto de pie de página',
 }
 
@@ -77,7 +78,7 @@ const blankEntries: Record<string, unknown> = {
     imageAlt: '',
     videoUrl: '',
   },
-  'tools.items': { name: '', symbol: 'davinciResolve' },
+  'tools.items': { name: '', symbol: 'davinciResolve', logo: '' },
   'experience.items': {
     title: '',
     organization: '',
@@ -157,6 +158,7 @@ export function inferImageBucket(
   if (field === 'backgroundImages') return 'images/hero'
   if (field === 'portrait') return 'images/profile'
   if (field === 'image') return 'images/projects'
+  if (field === 'logo') return 'logos/tools'
   return 'images/backgrounds'
 }
 

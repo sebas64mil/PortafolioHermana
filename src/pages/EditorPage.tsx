@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent, ReactNode } from 'react'
-import { assertPortfolioContent } from '../data/schemas/portfolio.schema'
+import {
+  assertPortfolioContent,
+  getPortfolioContentValidationErrors,
+} from '../data/schemas/portfolio.schema'
+import { portfolioContent } from '../data/portfolioContent'
+import { usePortfolioContent } from '../hooks/usePortfolioContent'
+import { browserContentStorageKey } from '../utils/browserContentStorage'
 import type { PortfolioContent } from '../types/content'
 import {
   contentSections,
@@ -17,6 +23,7 @@ import '../styles/editor.css'
 
 interface ApiResponse {
   content?: unknown
+  images?: unknown
   id?: string
   token?: string
   error?: string
@@ -34,16 +41,32 @@ const editableImageTypes = new Set([
 ])
 
 export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
+  const {
+    content: currentContent,
+    setContent,
+    storageWarning,
+    setStorageWarning,
+  } = usePortfolioContent()
   const [section, setSection] = useState<ContentSectionKey>(initialSection)
-  const [savedContent, setSavedContent] = useState<PortfolioContent | null>(null)
-  const [draft, setDraft] = useState<PortfolioContent | null>(null)
+  const [savedContent, setSavedContent] = useState<PortfolioContent | null>(
+    () => (import.meta.env.DEV ? null : currentContent),
+  )
+  const [draft, setDraft] = useState<PortfolioContent | null>(
+    () => (import.meta.env.DEV ? null : currentContent),
+  )
+  const [jsonOverride, setJsonOverride] = useState<string | null>(null)
   const [uploadIds, setUploadIds] = useState<string[]>([])
   const [previewUrls, setPreviewUrls] = useState<Record<string, string>>({})
-  const [loading, setLoading] = useState(true)
+  const [availableImages, setAvailableImages] = useState<string[]>([])
+  const [imagePickerPath, setImagePickerPath] = useState<ContentPath | null>(null)
+  const [imageSearch, setImageSearch] = useState('')
+  const [loading, setLoading] = useState(import.meta.env.DEV)
   const [saving, setSaving] = useState(false)
   const [status, setStatus] = useState('')
-  const [error, setError] = useState('')
+  const [error, setError] = useState(storageWarning)
   const objectUrls = useRef(new Set<string>())
+  const jsonText =
+    jsonOverride ?? (draft ? JSON.stringify(draft, null, 2) : '')
 
   const hasChanges =
     savedContent !== null &&
@@ -51,26 +74,74 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
     JSON.stringify(savedContent) !== JSON.stringify(draft)
 
   useEffect(() => {
-    const controller = new AbortController()
     const urls = objectUrls.current
-    void loadContent(controller.signal)
+    if (!import.meta.env.DEV) {
+      return () => urls.forEach((url) => URL.revokeObjectURL(url))
+    }
+
+    const controller = new AbortController()
+    void requestApi('/api/local-content/images', {
+      method: 'GET',
+      signal: controller.signal,
+    })
+      .then((payload) => setAvailableImages(requireImageList(payload)))
+      .catch((imageError: unknown) => {
+        if (imageError instanceof DOMException && imageError.name === 'AbortError') {
+          return
+        }
+        setError(
+          getErrorMessage(
+            imageError,
+            'No se pudieron cargar las imágenes locales del proyecto.',
+          ),
+        )
+      })
+
+    void requestApi('/api/local-content', {
+      method: 'GET',
+      signal: controller.signal,
+    })
+      .then((payload) => {
+        const content = requireContent(payload)
+        setSavedContent(content)
+        setDraft(content)
+        setJsonOverride(null)
+        setContent(content)
+      })
+      .catch((loadError: unknown) => {
+        if (loadError instanceof DOMException && loadError.name === 'AbortError') {
+          return
+        }
+        setError(
+          getErrorMessage(loadError, 'No se pudo leer el contenido local.'),
+        )
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false)
+      })
+
     return () => {
       controller.abort()
       urls.forEach((url) => URL.revokeObjectURL(url))
     }
-  }, [])
+  }, [setContent])
 
   async function loadContent(signal?: AbortSignal) {
     setLoading(true)
-    setError('')
+    setError(storageWarning)
     try {
-      const payload = await requestApi('/api/local-content', {
-        method: 'GET',
-        signal,
-      })
-      const content = requireContent(payload)
+      const content = import.meta.env.DEV
+        ? requireContent(
+            await requestApi('/api/local-content', {
+              method: 'GET',
+              signal,
+            }),
+          )
+        : currentContent
       setSavedContent(content)
       setDraft(content)
+      setJsonOverride(null)
+      setContent(content)
     } catch (loadError) {
       if (loadError instanceof DOMException && loadError.name === 'AbortError') {
         return
@@ -87,6 +158,7 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
     setDraft((current) =>
       current ? updateValueAtPath(current, path, value) : current,
     )
+    setJsonOverride(null)
     setStatus('')
     setError('')
   }
@@ -144,6 +216,7 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
   }
 
   async function discardChanges() {
+    if (!savedContent) return
     if (hasChanges && !window.confirm('¿Cancelar todos los cambios sin guardar?')) {
       return
     }
@@ -158,6 +231,8 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
         })
       }
       setDraft(savedContent)
+      setJsonOverride(null)
+      setContent(savedContent)
       setUploadIds([])
       clearPreviews()
       setStatus('Cambios sin guardar descartados.')
@@ -176,17 +251,27 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
     setError('')
     setStatus('')
     try {
-      const payload = await requestApi('/api/local-content/save', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ content: draft, uploadIds }),
-      })
-      const content = requireContent(payload)
+      const content = import.meta.env.DEV
+        ? requireContent(
+            await requestApi('/api/local-content/save', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ content: draft, uploadIds }),
+            }),
+          )
+        : saveBrowserContent(draft)
       setSavedContent(content)
       setDraft(content)
+      setJsonOverride(null)
+      setContent(content)
+      setStorageWarning('')
       setUploadIds([])
       clearPreviews()
-      setStatus('Cambios guardados en los archivos locales del proyecto.')
+      setStatus(
+        import.meta.env.DEV
+          ? 'Cambios guardados en los archivos JSON del proyecto.'
+          : 'Cambios guardados en este navegador; no se modificaron los JSON del proyecto.',
+      )
     } catch (saveError) {
       setError(getErrorMessage(saveError, 'No se pudo guardar el contenido.'))
     } finally {
@@ -197,7 +282,9 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
   async function restoreOriginal() {
     if (
       !window.confirm(
-        '¿Restaurar el contenido original? Esta acción reemplazará los JSON guardados actualmente.',
+        import.meta.env.DEV
+          ? '¿Restaurar el contenido original? Esta acción reemplazará los JSON guardados actualmente.'
+          : '¿Restaurar el contenido original? Esta acción quitará los cambios guardados en este navegador.',
       )
     ) {
       return
@@ -206,14 +293,20 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
     setError('')
     setStatus('')
     try {
-      const payload = await requestApi('/api/local-content/reset', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ uploadIds }),
-      })
-      const content = requireContent(payload)
+      const content = import.meta.env.DEV
+        ? requireContent(
+            await requestApi('/api/local-content/reset', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ uploadIds }),
+            }),
+          )
+        : restoreBrowserContent()
       setSavedContent(content)
       setDraft(content)
+      setJsonOverride(null)
+      setContent(content)
+      setStorageWarning('')
       setUploadIds([])
       clearPreviews()
       setStatus('Contenido original restaurado.')
@@ -238,6 +331,99 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
     updateField(path, [...value, createBlankArrayEntry(path, value)])
   }
 
+  function moveArrayItem(
+    path: ContentPath,
+    value: unknown[],
+    index: number,
+    direction: -1 | 1,
+  ) {
+    const targetIndex = index + direction
+    if (targetIndex < 0 || targetIndex >= value.length) return
+    const nextValue = [...value]
+    ;[nextValue[index], nextValue[targetIndex]] = [
+      nextValue[targetIndex],
+      nextValue[index],
+    ]
+    updateField(path, nextValue)
+  }
+
+  function applyJson(source: string) {
+    let importedContent: unknown
+    try {
+      importedContent = JSON.parse(source) as unknown
+    } catch (parseError) {
+      setError(
+        `El JSON no es válido: ${getErrorMessage(parseError, 'revisa la sintaxis.')}`,
+      )
+      setStatus('')
+      return
+    }
+
+    const validationErrors = getPortfolioContentValidationErrors(importedContent)
+    if (validationErrors.length > 0) {
+      setError(`No se aplicaron los cambios:\n${validationErrors.join('\n')}`)
+      setStatus('')
+      return
+    }
+
+    assertPortfolioContent(importedContent)
+    setDraft(importedContent)
+    setJsonOverride(null)
+    setSection('site')
+    setError('')
+    setStatus('JSON validado y aplicado al borrador. Guarda para conservarlo.')
+  }
+
+  async function importJsonFile(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+
+    try {
+      const source = await file.text()
+      setJsonOverride(source)
+      applyJson(source)
+    } catch (importError) {
+      setError(getErrorMessage(importError, 'No se pudo leer el archivo JSON.'))
+      setStatus('')
+    }
+  }
+
+  async function copyJson() {
+    if (!draft) return
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(draft, null, 2))
+      setError('')
+      setStatus('JSON copiado al portapapeles.')
+    } catch (copyError) {
+      setError(
+        getErrorMessage(
+          copyError,
+          'No se pudo copiar. Selecciona el texto del área JSON y cópialo manualmente.',
+        ),
+      )
+      setStatus('')
+    }
+  }
+
+  function exportJson() {
+    if (!draft) return
+    const blob = new Blob([JSON.stringify(draft, null, 2)], {
+      type: 'application/json',
+    })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'laura-portfolio-content.json'
+    link.style.display = 'none'
+    document.body.append(link)
+    link.click()
+    link.remove()
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+    setError('')
+    setStatus('Archivo JSON exportado.')
+  }
+
   function renderField(
     value: unknown,
     path: ContentPath,
@@ -257,13 +443,33 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
                   `${label} ${index + 1}`,
                   `${key}-${index}-value`,
                 )}
-                <button
-                  className="editor-button editor-button--quiet"
-                  type="button"
-                  onClick={() => deleteArrayItem(path, value, index)}
-                >
-                  Eliminar {label.toLowerCase()}
-                </button>
+                <div className="editor-array__controls">
+                  <button
+                    className="editor-button editor-button--quiet"
+                    type="button"
+                    aria-label={`Subir ${label.toLowerCase()} ${index + 1}`}
+                    onClick={() => moveArrayItem(path, value, index, -1)}
+                    disabled={index === 0}
+                  >
+                    ↑ Subir
+                  </button>
+                  <button
+                    className="editor-button editor-button--quiet"
+                    type="button"
+                    aria-label={`Bajar ${label.toLowerCase()} ${index + 1}`}
+                    onClick={() => moveArrayItem(path, value, index, 1)}
+                    disabled={index === value.length - 1}
+                  >
+                    ↓ Bajar
+                  </button>
+                  <button
+                    className="editor-button editor-button--quiet"
+                    type="button"
+                    onClick={() => deleteArrayItem(path, value, index)}
+                  >
+                    Eliminar {label.toLowerCase()}
+                  </button>
+                </div>
               </div>
             ))}
           </div>
@@ -365,8 +571,15 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
       'backgroundImages',
       'portrait',
       'image',
+      'logo',
     ].includes(field)
     const preview = previewUrls[currentValue] ?? currentValue
+    const pickerIsOpen =
+      imagePickerPath !== null &&
+      JSON.stringify(imagePickerPath) === JSON.stringify(path)
+    const filteredImages = availableImages.filter((image) =>
+      image.toLowerCase().includes(imageSearch.trim().toLowerCase()),
+    )
     const multiline = [
       'description',
       'lead',
@@ -397,18 +610,83 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
             {currentValue && (
               <img src={preview} alt={`Vista previa: ${label.toLowerCase()}`} />
             )}
-            <label className="editor-button editor-button--upload">
-              Elegir imagen
-              <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp,image/gif"
-                onChange={(event) =>
-                  void handleImageChange(event, path, currentValue)
-                }
-              />
-            </label>
+            {import.meta.env.DEV && (
+              <>
+                <button
+                  className="editor-button editor-button--quiet"
+                  type="button"
+                  disabled={availableImages.length === 0}
+                  aria-expanded={pickerIsOpen}
+                  onClick={() => {
+                    setImagePickerPath(pickerIsOpen ? null : path)
+                    setImageSearch('')
+                  }}
+                >
+                  Elegir imagen existente ({availableImages.length})
+                </button>
+                {pickerIsOpen && (
+                  <div className="editor-image-picker">
+                    <div className="editor-image-picker__heading">
+                      <strong>Imágenes del proyecto</strong>
+                      <button
+                        className="editor-button editor-button--quiet"
+                        type="button"
+                        onClick={() => setImagePickerPath(null)}
+                      >
+                        Cerrar
+                      </button>
+                    </div>
+                    <label className="editor-image-picker__search">
+                      <span>Buscar por ruta o nombre</span>
+                      <input
+                        type="search"
+                        value={imageSearch}
+                        onChange={(event) => setImageSearch(event.target.value)}
+                      />
+                    </label>
+                    <div className="editor-image-picker__grid">
+                      {filteredImages.map((image) => (
+                        <button
+                          className="editor-image-picker__option"
+                          type="button"
+                          key={image}
+                          aria-pressed={currentValue === image}
+                          onClick={() => {
+                            updateField(path, image)
+                            setImagePickerPath(null)
+                            setImageSearch('')
+                          }}
+                        >
+                          <img src={image} alt="" loading="lazy" />
+                          <span>{image}</span>
+                        </button>
+                      ))}
+                      {filteredImages.length === 0 && (
+                        <p className="editor-image-picker__empty">
+                          No hay imágenes que coincidan con la búsqueda.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+            {import.meta.env.DEV && (
+              <label className="editor-button editor-button--upload">
+                Elegir imagen
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp,image/gif"
+                  onChange={(event) =>
+                    void handleImageChange(event, path, currentValue)
+                  }
+                />
+              </label>
+            )}
             <small>
-              La imagen se guarda en una carpeta de public/ al guardar el contenido.
+              {import.meta.env.DEV
+                ? 'La imagen se guarda en una carpeta de public/ al guardar el contenido.'
+                : 'En el navegador, escribe la ruta de una imagen disponible en public/.'}
             </small>
           </div>
         )}
@@ -462,8 +740,9 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
           <p className="editor-kicker">ADMINISTRACIÓN LOCAL</p>
           <h1>Editor de contenido</h1>
           <p className="editor-intro">
-            Edita y guarda la información directamente en los JSON del proyecto.
-            Este editor solo funciona durante el desarrollo local.
+            {import.meta.env.DEV
+              ? 'Edita el contenido y guárdalo directamente en los JSON del proyecto.'
+              : 'Los cambios se guardan solo en este navegador. Exporta el JSON para llevarlo al proyecto o a otro equipo.'}
           </p>
         </div>
         <div className={`editor-save-state${hasChanges ? ' is-dirty' : ''}`}>
@@ -517,6 +796,62 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
             )}
           </div>
 
+          <section className="editor-json" aria-labelledby="editor-json-title">
+            <div className="editor-json__heading">
+              <div>
+                <p className="editor-kicker">IMPORTAR Y EXPORTAR</p>
+                <h3 id="editor-json-title">Contenido completo en JSON</h3>
+              </div>
+              <span>
+                {import.meta.env.DEV
+                  ? 'Fuente: archivos del proyecto'
+                  : 'Guardado: almacenamiento del navegador'}
+              </span>
+            </div>
+            <p className="editor-json__description">
+              Pega un JSON completo o impórtalo desde un archivo. Se validará antes
+              de aplicarlo al borrador.
+            </p>
+            <textarea
+              className="editor-json__textarea"
+              aria-label="JSON completo del portafolio"
+              spellCheck={false}
+              value={jsonText}
+              onChange={(event) => setJsonOverride(event.target.value)}
+            />
+            <div className="editor-json__actions">
+              <label className="editor-button editor-button--upload">
+                Importar archivo JSON
+                <input
+                  type="file"
+                  accept="application/json,.json"
+                  onChange={(event) => void importJsonFile(event)}
+                />
+              </label>
+              <button
+                className="editor-button editor-button--quiet"
+                type="button"
+                onClick={() => applyJson(jsonText)}
+              >
+                Validar y aplicar
+              </button>
+              <button
+                className="editor-button editor-button--quiet"
+                type="button"
+                onClick={() => void copyJson()}
+              >
+                Copiar JSON actual
+              </button>
+              <button
+                className="editor-button editor-button--quiet"
+                type="button"
+                onClick={exportJson}
+              >
+                Descargar JSON
+              </button>
+            </div>
+          </section>
+
           <div className="editor-actions">
             <button
               className="editor-button editor-button--quiet"
@@ -553,6 +888,11 @@ async function requestApi(
   init: RequestInit,
 ): Promise<ApiResponse> {
   const response = await fetch(path, init)
+  if (!response.headers.get('content-type')?.includes('application/json')) {
+    throw new Error(
+      'El servidor local respondió con una página en vez del API. Reinicia npm run dev desde la carpeta laura-portfolio y vuelve a abrir /editor.',
+    )
+  }
   const payload: unknown = await response.json()
   if (!isRecord(payload)) {
     throw new Error('El servidor devolvió una respuesta no válida.')
@@ -570,6 +910,34 @@ async function requestApi(
 function requireContent(payload: ApiResponse): PortfolioContent {
   assertPortfolioContent(payload.content)
   return payload.content
+}
+
+function requireImageList(payload: ApiResponse): string[] {
+  if (
+    !Array.isArray(payload.images) ||
+    !payload.images.every(
+      (image) =>
+        typeof image === 'string' &&
+        /^\/(images|logos|icons)\//.test(image),
+    )
+  ) {
+    throw new Error('El servidor devolvió una lista de imágenes no válida.')
+  }
+  return payload.images
+}
+
+function saveBrowserContent(content: PortfolioContent): PortfolioContent {
+  assertPortfolioContent(content)
+  window.localStorage.setItem(
+    browserContentStorageKey,
+    JSON.stringify(content),
+  )
+  return content
+}
+
+function restoreBrowserContent(): PortfolioContent {
+  window.localStorage.removeItem(browserContentStorageKey)
+  return portfolioContent
 }
 
 function getErrorMessage(error: unknown, fallback: string): string {

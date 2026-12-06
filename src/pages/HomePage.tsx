@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
+import { usePortfolioContent } from '../hooks/usePortfolioContent'
 import { ProjectDialog } from '../components/ui/ProjectDialog'
-import { portfolioContent } from '../data/portfolioContent'
 import { useProjectDialog } from '../hooks/useProjectDialog'
 import { PortfolioLayout } from '../layouts/PortfolioLayout'
 import { AboutSection } from '../sections/AboutSection'
@@ -12,37 +12,38 @@ import { ToolsSection } from '../sections/ToolsSection'
 
 export function HomePage() {
   const dialog = useProjectDialog()
+  const { content } = usePortfolioContent()
   useEffect(() => {
-    document.title = portfolioContent.site.metaTitle
+    document.title = content.site.metaTitle
     document
       .querySelector('meta[name="description"]')
-      ?.setAttribute('content', portfolioContent.site.description)
-  }, [])
-  const activeProject = portfolioContent.projects.projects.find(
+      ?.setAttribute('content', content.site.description)
+  }, [content.site.description, content.site.metaTitle])
+  const activeProject = content.projects.projects.find(
     (project) => project.id === dialog.activeProjectId,
   )
 
   return (
     <PortfolioLayout
-      site={portfolioContent.site}
-      contact={portfolioContent.contact}
+      site={content.site}
+      contact={content.contact}
     >
-      <HeroSection data={portfolioContent.hero} />
-      <AboutSection data={portfolioContent.about} />
+      <HeroSection data={content.hero} />
+      <AboutSection data={content.about} />
       <FeaturedProjectsSection
-        data={portfolioContent.projects}
+        data={content.projects}
         onSelect={dialog.openProject}
       />
-      <ToolsSection data={portfolioContent.tools} />
+      <ToolsSection data={content.tools} />
       <JourneySection
-        education={portfolioContent.education}
-        experience={portfolioContent.experience}
+        education={content.education}
+        experience={content.experience}
       />
-      <ContactSection data={portfolioContent.contact} />
+      <ContactSection data={content.contact} />
       {activeProject && (
         <ProjectDialog
           project={activeProject}
-          closeLabel={portfolioContent.site.closeLabel}
+          closeLabel={content.site.closeLabel}
           onClose={dialog.close}
         />
       )}

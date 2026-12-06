@@ -2,15 +2,16 @@ import { useEffect, useState } from 'react'
 import { ProjectDialog } from '../components/ui/ProjectDialog'
 import { ProjectCard } from '../components/ui/ProjectCard'
 import { BackgroundPattern } from '../components/graphics/BackgroundPattern'
-import { portfolioContent } from '../data/portfolioContent'
+import { usePortfolioContent } from '../hooks/usePortfolioContent'
 import { useProjectDialog } from '../hooks/useProjectDialog'
 import { PortfolioLayout } from '../layouts/PortfolioLayout'
 
 export function ProjectsPage() {
+  const { content } = usePortfolioContent()
   const dialog = useProjectDialog()
   const [query, setQuery] = useState('')
   const searchWords = normalizeSearch(query)
-  const projects = portfolioContent.projects.projects.filter((project) => {
+  const projects = content.projects.projects.filter((project) => {
     const projectWords = normalizeSearch(
       [
         project.number,
@@ -23,21 +24,21 @@ export function ProjectsPage() {
     )
     return searchWords.every((word) => projectWords.some((projectWord) => projectWord.startsWith(word)))
   })
-  const activeProject = portfolioContent.projects.projects.find(
+  const activeProject = content.projects.projects.find(
     (project) => project.id === dialog.activeProjectId,
   )
 
   useEffect(() => {
-    document.title = `Todos los proyectos — ${portfolioContent.site.name}`
+    document.title = `Todos los proyectos — ${content.site.name}`
     document
       .querySelector('meta[name="description"]')
-      ?.setAttribute('content', portfolioContent.projects.description)
-  }, [])
+      ?.setAttribute('content', content.projects.description)
+  }, [content.projects.description, content.site.name])
 
   return (
     <PortfolioLayout
-      site={portfolioContent.site}
-      contact={portfolioContent.contact}
+      site={content.site}
+      contact={content.contact}
     >
       <section
         className="page-section all-projects-section"
@@ -46,7 +47,7 @@ export function ProjectsPage() {
         <BackgroundPattern />
         <div className="all-projects-section__heading">
           <h1 id="all-projects-title">Todos los proyectos</h1>
-          <p>{portfolioContent.projects.description}</p>
+          <p>{content.projects.description}</p>
         </div>
         <label className="project-search" htmlFor="project-search">
           <span>Buscar proyectos</span>
@@ -74,8 +75,8 @@ export function ProjectsPage() {
               {projects.map((project) => (
                 <ProjectCard
                   project={project}
-                  actionLabel={portfolioContent.projects.cardActionLabel}
-                  animationDuration={portfolioContent.projects.cardAnimationDuration}
+                  actionLabel={content.projects.cardActionLabel}
+                  animationDuration={content.projects.cardAnimationDuration}
                   onSelect={dialog.openProject}
                   key={project.id}
                 />
@@ -91,7 +92,7 @@ export function ProjectsPage() {
       {activeProject && (
         <ProjectDialog
           project={activeProject}
-          closeLabel={portfolioContent.site.closeLabel}
+          closeLabel={content.site.closeLabel}
           onClose={dialog.close}
         />
       )}

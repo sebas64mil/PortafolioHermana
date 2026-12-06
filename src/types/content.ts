@@ -19,6 +19,7 @@ export interface SiteContent {
 export interface HeroContent {
   name: string
   discipline: string
+  description: string
   backgroundImages: string[]
   buttons: Array<{
     label: string
@@ -63,6 +64,7 @@ export interface ToolsContent {
   items: Array<{
     name: string
     symbol: ToolSymbol
+    logo?: string
   }>
 }
 
