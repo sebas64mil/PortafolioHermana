@@ -12,10 +12,9 @@ export function AboutSection({ data }: AboutSectionProps) {
       <BackgroundPattern />
       <div className="about-section__image-wrap">
         <img src={data.portrait} alt={data.portraitAlt} loading="lazy" />
-        <p>{data.caption}</p>
       </div>
       <div className="about-section__copy">
-        <SectionHeading eyebrow={data.eyebrow} title={data.title} />
+        <SectionHeading title={data.title} />
         <p className="about-section__lead">{data.lead}</p>
         {data.paragraphs.map((paragraph) => (
           <p className="about-section__paragraph" key={paragraph}>

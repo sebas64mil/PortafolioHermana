@@ -1,20 +1,25 @@
 import type { PortfolioProject } from '../../types/content'
+import type { CSSProperties } from 'react'
 
 interface ProjectCardProps {
   project: PortfolioProject
-  conceptLabel: string
   actionLabel: string
+  animationDuration: string
   onSelect: (projectId: string) => void
 }
 
 export function ProjectCard({
   project,
-  conceptLabel,
   actionLabel,
+  animationDuration,
   onSelect,
 }: ProjectCardProps) {
+  const cardStyle = {
+    '--project-card-duration': animationDuration,
+  } as CSSProperties
+
   return (
-    <article className="project-card">
+    <article className="project-card" style={cardStyle}>
       <img
         className="project-card__image"
         src={project.image}
@@ -25,7 +30,6 @@ export function ProjectCard({
       <div className="project-card__content">
         <div className="project-card__topline">
           <span className="project-card__number">{project.number}</span>
-          <span className="project-card__concept">{conceptLabel}</span>
         </div>
         <div className="project-card__copy">
           <p className="project-card__category">{project.category}</p>

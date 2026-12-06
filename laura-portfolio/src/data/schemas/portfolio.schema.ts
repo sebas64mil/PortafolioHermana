@@ -57,13 +57,17 @@ function isValidPortfolioContent(value: unknown): value is PortfolioContent {
       'wordmark',
       'navigationLabel',
       'closeLabel',
-      'editorLabel',
-      'editorPath',
       'footer',
-      'backToTop',
     ]) &&
     hasObjectArray(site, 'navigation', ['label', 'target']) &&
-    hasStrings(hero, ['eyebrow', 'name', 'discipline', 'frameCaption', 'backgroundImage']) &&
+    hasStrings(hero, ['name', 'discipline']) &&
+    hasStringArray(hero, 'backgroundImages') &&
+    isRecord(hero) &&
+    Array.isArray(hero.backgroundImages) &&
+    hero.backgroundImages.length > 0 &&
+    hero.backgroundImages.every(
+      (image: unknown) => typeof image === 'string' && image.trim() !== '',
+    ) &&
     hasObjectArray(hero, 'buttons', ['label', 'target', 'variant']) &&
     isRecord(hero) &&
     Array.isArray(hero.buttons) &&
@@ -72,14 +76,12 @@ function isValidPortfolioContent(value: unknown): value is PortfolioContent {
         isRecord(button) &&
         (button.variant === 'primary' || button.variant === 'secondary'),
     ) &&
-    hasStrings(about, ['eyebrow', 'title', 'lead', 'portrait', 'portraitAlt', 'caption']) &&
+    hasStrings(about, ['title', 'lead', 'portrait', 'portraitAlt']) &&
     hasStringArray(about, 'paragraphs') &&
     hasStrings(projects, [
-      'eyebrow',
       'title',
       'description',
-      'conceptNotice',
-      'conceptLabel',
+      'cardAnimationDuration',
       'cardActionLabel',
       'archiveButtonLabel',
     ]) &&
@@ -96,12 +98,30 @@ function isValidPortfolioContent(value: unknown): value is PortfolioContent {
     isRecord(projects) &&
     Array.isArray(projects.projects) &&
     projects.projects.every(
-      (project: unknown) => isRecord(project) && typeof project.concept === 'boolean',
+      (project: unknown) =>
+        isRecord(project) &&
+        (project.videoUrl === undefined ||
+          project.videoUrl === '' ||
+          (typeof project.videoUrl === 'string' &&
+            isSupportedProjectVideoUrl(project.videoUrl))),
     ) &&
     hasUniqueStringIds(projects, 'projects') &&
-    hasStrings(tools, ['eyebrow', 'title', 'description']) &&
-    hasObjectArray(tools, 'items', ['name', 'logo']) &&
-    hasStrings(experience, ['eyebrow', 'title', 'description']) &&
+    isRecord(projects) &&
+    ['500ms', '800ms', '1100ms', '1400ms'].includes(
+      String(projects.cardAnimationDuration),
+    ) &&
+    hasStrings(tools, ['title', 'description']) &&
+    hasObjectArray(tools, 'items', ['name', 'symbol']) &&
+    isRecord(tools) &&
+    Array.isArray(tools.items) &&
+    tools.items.every(
+      (item: unknown) =>
+        isRecord(item) &&
+        ['davinciResolve', 'premierePro', 'proTools', 'word', 'excel'].includes(
+          String(item.symbol),
+        ),
+    ) &&
+    hasStrings(experience, ['title', 'description']) &&
     hasObjectArray(experience, 'items', [
       'title',
       'organization',
@@ -117,28 +137,41 @@ function isValidPortfolioContent(value: unknown): value is PortfolioContent {
       'description',
       'typeLabel',
     ]) &&
-    hasStrings(contact, [
-      'eyebrow',
-      'title',
-      'description',
-      'unavailableLinkLabel',
-    ]) &&
+    hasStrings(contact, ['title', 'description']) &&
     hasObjectArray(contact, 'items', [
       'id',
       'label',
       'value',
       'href',
-      'icon',
-      'group',
     ]) &&
     isRecord(contact) &&
     Array.isArray(contact.items) &&
-    contact.items.every(
-      (item: unknown) =>
-        isRecord(item) && (item.group === 'social' || item.group === 'direct'),
-    ) &&
     hasUniqueStringIds(contact, 'items')
   )
+}
+
+function isSupportedProjectVideoUrl(value: string): boolean {
+  try {
+    const url = new URL(value)
+    if (url.protocol !== 'https:') return false
+
+    if (url.hostname === 'youtu.be') {
+      return /^[\w-]{11}$/.test(url.pathname.slice(1))
+    }
+
+    if (['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(url.hostname)) {
+      const videoId =
+        url.searchParams.get('v') ?? url.pathname.match(/^\/embed\/([\w-]{11})$/)?.[1]
+      return videoId !== undefined && /^[\w-]{11}$/.test(videoId)
+    }
+
+    return (
+      url.hostname === 'www.instagram.com' &&
+      /^\/(reel|p)\/[\w-]+\/?$/.test(url.pathname)
+    )
+  } catch {
+    return false
+  }
 }
 
 export function assertPortfolioContent(

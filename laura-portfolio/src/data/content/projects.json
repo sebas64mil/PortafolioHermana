@@ -1,9 +1,7 @@
 {
-  "eyebrow": "02 / PROYECTOS",
   "title": "Proyectos destacados",
   "description": "Ideas audiovisuales y visuales en desarrollo.",
-  "conceptNotice": "Propuestas conceptuales · No corresponden a trabajos publicados.",
-  "conceptLabel": "Concepto",
+  "cardAnimationDuration": "800ms",
   "cardActionLabel": "Ver ficha",
   "archiveButtonLabel": "Explorar todos los proyectos",
   "projects": [
@@ -16,7 +14,7 @@
       "description": "Una escena de ensayo en un teatro vacío. El reflector aísla una silla y deja el resto del espacio en sombra. La propuesta explora cómo sugerir la presencia de alguien sin mostrarlo.",
       "image": "/images/projects/luz-de-ensayo.png",
       "imageAlt": "Imagen conceptual de Luz de ensayo",
-      "concept": true
+      "videoUrl": "https://youtu.be/ZM81KUhn1yA"
     },
     {
       "id": "entre-planos",
@@ -27,7 +25,7 @@
       "description": "Un recorrido por espacios de paso en Bogotá después de la lluvia. La propuesta usa los reflejos y las luces nocturnas para observar cómo cambia la ciudad a medida que cae la noche.",
       "image": "/images/projects/entre-planos.png",
       "imageAlt": "Imagen conceptual de Entre planos",
-      "concept": true
+      "videoUrl": "https://youtu.be/0dXz5wux_4o"
     },
     {
       "id": "fuera-de-campo",
@@ -38,7 +36,18 @@
       "description": "Un estudio de dirección de arte que parte de la película fotográfica y la luz de proyección. La idea es trasladar su textura y contraste a una identidad visual para una pieza audiovisual.",
       "image": "/images/projects/fuera-de-campo.png",
       "imageAlt": "Imagen conceptual de Fuera de campo",
-      "concept": true
+      "videoUrl": "https://youtu.be/chqLXV7PdoI"
+    },
+    {
+      "id": "proyecto-instagram-pendiente",
+      "number": "04",
+      "title": "Proyecto por editar",
+      "category": "Pendiente de editar",
+      "shortDescription": "Completa los datos de este proyecto desde el editor local.",
+      "description": "Este proyecto es un espacio provisional para el Reel de Instagram. Actualiza su información e imagen desde el editor local.",
+      "image": "/images/projects/fuera-de-campo.png",
+      "imageAlt": "Imagen provisional del proyecto pendiente de editar",
+      "videoUrl": "https://www.instagram.com/reel/C7VOzLlINSi/"
     }
   ]
 }

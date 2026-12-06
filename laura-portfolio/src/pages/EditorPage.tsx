@@ -318,17 +318,31 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
       )
     }
 
-    if (field === 'variant' || field === 'group') {
+    if (
+      field === 'variant' ||
+      field === 'symbol' ||
+      field === 'cardAnimationDuration'
+    ) {
       const options =
         field === 'variant'
           ? [
               ['primary', 'Principal'],
               ['secondary', 'Secundario'],
             ]
-          : [
-              ['social', 'Redes y correo'],
-              ['direct', 'Contacto directo'],
+          : field === 'symbol'
+            ? [
+              ['davinciResolve', 'DaVinci Resolve'],
+              ['premierePro', 'Adobe Premiere Pro'],
+              ['proTools', 'Pro Tools'],
+              ['word', 'Microsoft Word'],
+              ['excel', 'Microsoft Excel'],
             ]
+            : [
+                ['500ms', 'Rápida · 0,5 s'],
+                ['800ms', 'Elegante · 0,8 s'],
+                ['1100ms', 'Lenta · 1,1 s'],
+                ['1400ms', 'Muy lenta · 1,4 s'],
+              ]
       return (
         <label className="editor-field" htmlFor={inputId} key={key}>
           <span>{label}</span>
@@ -348,11 +362,9 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
     }
 
     const isImage = [
-      'backgroundImage',
+      'backgroundImages',
       'portrait',
       'image',
-      'logo',
-      'icon',
     ].includes(field)
     const preview = previewUrls[currentValue] ?? currentValue
     const multiline = [
@@ -360,7 +372,6 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
       'lead',
       'paragraphs',
       'shortDescription',
-      'conceptNotice',
     ].includes(field)
 
     return (

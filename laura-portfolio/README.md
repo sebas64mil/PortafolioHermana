@@ -18,6 +18,8 @@ Los tipos están en `src/types/content.ts`. `src/data/portfolioContent.ts` reún
 
 Los recursos visuales originales de Figma se sirven directamente desde `public/` con rutas como `/images/projects/luz-de-ensayo.png`. Los tokens y estilos están en `src/styles/`.
 
+El Hero alterna entre imágenes locales existentes. Los logos de herramientas se muestran con iconos de React Icons y sus nombres editables desde JSON. Los enlaces de contacto sin URL no se muestran; la composición se adapta al número de enlaces configurados.
+
 ## Editor local
 
 Ejecuta `npm run dev` y abre `/editor` para administrar el contenido. El editor solo se habilita con el servidor de desarrollo de Vite; no hay autenticación ni API habilitada en producción.
@@ -26,4 +28,4 @@ Los cambios guardados escriben los JSON existentes en `src/data/content/`. Las i
 
 Al iniciar el servidor por primera vez se crea una copia local de los JSON originales en `.local-content-backup/`, ignorada por Git. El botón **Restaurar original** recupera esa copia. Las imágenes subidas se guardan en la carpeta pública elegida y no se eliminan al restaurar los JSON.
 
-Instagram y el correo principal usan los datos ya existentes. LinkedIn y Behance quedan deshabilitados hasta que se agreguen sus enlaces reales en **Contacto y redes sociales** dentro del editor.
+Instagram, correo y teléfono se leen desde el JSON de contacto. LinkedIn y Behance no aparecen hasta que se agreguen sus enlaces reales en **Contacto y redes sociales** dentro del editor.

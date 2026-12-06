@@ -7,8 +7,6 @@
   "wordmark": "LAURA RINCÓN",
   "navigationLabel": "Navegación principal",
   "closeLabel": "Cerrar",
-  "editorLabel": "Editor local",
-  "editorPath": "/editor",
   "navigation": [
     { "label": "Sobre mí", "target": "sobre-mi" },
     { "label": "Proyectos", "target": "proyectos" },
@@ -16,6 +14,5 @@
     { "label": "Trayectoria", "target": "trayectoria" },
     { "label": "Contacto", "target": "contacto" }
   ],
-  "footer": "Cine, televisión y creación visual.",
-  "backToTop": "Volver al inicio"
+  "footer": "Cine y televisión."
 }

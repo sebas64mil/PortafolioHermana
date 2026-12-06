@@ -45,6 +45,7 @@ const imageExtensions: Record<string, string> = {
   'image/webp': '.webp',
 }
 const imageFields = new Set([
+  'backgroundImages',
   'backgroundImage',
   'portrait',
   'image',
@@ -196,7 +197,7 @@ async function readContent(): Promise<PortfolioContent> {
 
 function validateContentReferences(value: unknown, key = ''): void {
   if (Array.isArray(value)) {
-    value.forEach((item) => validateContentReferences(item))
+    value.forEach((item) => validateContentReferences(item, key))
     return
   }
   if (!isRecord(value)) {

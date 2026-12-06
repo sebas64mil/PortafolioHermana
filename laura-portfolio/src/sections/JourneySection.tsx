@@ -15,7 +15,6 @@ export function JourneySection({ education, experience }: JourneySectionProps) {
   return (
     <section className="page-section journey-section" id="trayectoria">
       <SectionHeading
-        eyebrow={experience.eyebrow}
         title={experience.title}
         description={experience.description}
       />

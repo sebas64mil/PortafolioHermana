@@ -1,26 +1,27 @@
 import type { ReactNode } from 'react'
-import type { SiteContent } from '../types/content'
+import type { ContactContent, SiteContent } from '../types/content'
 import { Navbar } from '../components/ui/Navbar'
 
 interface PortfolioLayoutProps {
   site: SiteContent
+  contact: ContactContent
   children: ReactNode
 }
 
-export function PortfolioLayout({ site, children }: PortfolioLayoutProps) {
+export function PortfolioLayout({ site, contact, children }: PortfolioLayoutProps) {
+  const instagram = contact.items.find((item) => item.id === 'instagram')
+
   return (
     <>
       <Navbar site={site} />
       <main>{children}</main>
       <footer className="site-footer">
-        <p>{site.footer}</p>
-        <a href="#inicio">{site.backToTop}<span aria-hidden="true"> ↑</span></a>
-        {import.meta.env.DEV && (
-          <a className="site-footer__editor" href={site.editorPath}>
-            {site.editorLabel}
+        {instagram?.value && instagram.href && (
+          <a href={instagram.href} target="_blank" rel="noopener noreferrer">
+            {instagram.value}
           </a>
         )}
-        <small>© {site.name}</small>
+        <p>{site.footer}</p>
       </footer>
     </>
   )

@@ -12,19 +12,14 @@ export interface SiteContent {
   wordmark: string
   navigationLabel: string
   closeLabel: string
-  editorLabel: string
-  editorPath: string
   navigation: NavigationItem[]
   footer: string
-  backToTop: string
 }
 
 export interface HeroContent {
-  eyebrow: string
   name: string
   discipline: string
-  frameCaption: string
-  backgroundImage: string
+  backgroundImages: string[]
   buttons: Array<{
     label: string
     target: string
@@ -33,13 +28,11 @@ export interface HeroContent {
 }
 
 export interface AboutContent {
-  eyebrow: string
   title: string
   lead: string
   paragraphs: string[]
   portrait: string
   portraitAlt: string
-  caption: string
 }
 
 export interface PortfolioProject {
@@ -51,32 +44,35 @@ export interface PortfolioProject {
   description: string
   image: string
   imageAlt: string
-  concept: boolean
+  videoUrl?: string
 }
 
 export interface ProjectsContent {
-  eyebrow: string
   title: string
   description: string
-  conceptNotice: string
-  conceptLabel: string
+  cardAnimationDuration: string
   cardActionLabel: string
   archiveButtonLabel: string
   projects: PortfolioProject[]
 }
 
 export interface ToolsContent {
-  eyebrow: string
   title: string
   description: string
   items: Array<{
     name: string
-    logo: string
+    symbol: ToolSymbol
   }>
 }
 
+export type ToolSymbol =
+  | 'davinciResolve'
+  | 'premierePro'
+  | 'proTools'
+  | 'word'
+  | 'excel'
+
 export interface ExperienceContent {
-  eyebrow: string
   title: string
   description: string
   items: Array<{
@@ -100,17 +96,13 @@ export interface EducationContent {
 }
 
 export interface ContactContent {
-  eyebrow: string
   title: string
   description: string
-  unavailableLinkLabel: string
   items: Array<{
     id: string
     label: string
     value: string
     href: string
-    icon: string
-    group: 'social' | 'direct'
   }>
 }
 

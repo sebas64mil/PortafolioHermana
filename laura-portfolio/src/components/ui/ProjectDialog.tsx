@@ -4,17 +4,51 @@ import type { PortfolioProject } from '../../types/content'
 interface ProjectDialogProps {
   project: PortfolioProject
   closeLabel: string
-  conceptNotice: string
   onClose: () => void
+}
+
+function getProjectEmbedUrl(videoUrl: string): string | null {
+  try {
+    const url = new URL(videoUrl)
+    if (url.protocol !== 'https:') return null
+
+    if (url.hostname === 'youtu.be') {
+      const videoId = url.pathname.slice(1)
+      return /^[\w-]{11}$/.test(videoId)
+        ? `https://www.youtube-nocookie.com/embed/${videoId}`
+        : null
+    }
+
+    if (['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(url.hostname)) {
+      const videoId =
+        url.searchParams.get('v') ?? url.pathname.match(/^\/embed\/([\w-]{11})$/)?.[1]
+      return videoId && /^[\w-]{11}$/.test(videoId)
+        ? `https://www.youtube-nocookie.com/embed/${videoId}`
+        : null
+    }
+
+    if (url.hostname === 'www.instagram.com') {
+      const match = url.pathname.match(/^\/(reel|p)\/([\w-]+)\/?$/)
+      return match
+        ? `https://www.instagram.com/${match[1]}/${match[2]}/embed`
+        : null
+    }
+  } catch {
+    return null
+  }
+
+  return null
 }
 
 export function ProjectDialog({
   project,
   closeLabel,
-  conceptNotice,
   onClose,
 }: ProjectDialogProps) {
   const dialogRef = useRef<HTMLElement>(null)
+  const embedUrl = project.videoUrl
+    ? getProjectEmbedUrl(project.videoUrl)
+    : null
 
   useEffect(() => {
     const previousFocus = document.activeElement
@@ -34,7 +68,7 @@ export function ProjectDialog({
   return (
     <div className="dialog-backdrop" onMouseDown={onClose}>
       <section
-        className="project-dialog"
+        className={`project-dialog${embedUrl ? ' project-dialog--with-video' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-dialog-title"
@@ -50,13 +84,29 @@ export function ProjectDialog({
         >
           ×
         </button>
-        <img className="project-dialog__image" src={project.image} alt={project.imageAlt} />
-        <div className="project-dialog__body">
-          <p className="project-dialog__category">{project.category}</p>
-          <h2 id="project-dialog-title">{project.title}</h2>
-          <p className="project-dialog__description">{project.description}</p>
-          <p className="project-dialog__notice">{conceptNotice}</p>
+        <div className="project-dialog__details">
+          <img className="project-dialog__image" src={project.image} alt={project.imageAlt} />
+          <div className="project-dialog__body">
+            <p className="project-dialog__category">{project.category}</p>
+            <h2 id="project-dialog-title">{project.title}</h2>
+            <p className="project-dialog__description">{project.description}</p>
+          </div>
         </div>
+        {embedUrl && (
+          <div className="project-dialog__video">
+            <iframe
+              src={embedUrl}
+              title={`Video del proyecto ${project.title}`}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+            <a href={project.videoUrl} target="_blank" rel="noreferrer">
+              Ver video en su plataforma
+            </a>
+          </div>
+        )}
       </section>
     </div>
   )

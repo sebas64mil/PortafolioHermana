@@ -1,4 +1,5 @@
 import type { ProjectsContent } from '../types/content'
+import { Button } from '../components/ui/Button'
 import { ProjectCard } from '../components/ui/ProjectCard'
 import { SectionHeading } from '../components/ui/SectionHeading'
 
@@ -16,7 +17,6 @@ export function FeaturedProjectsSection({
   return (
     <section className="page-section projects-section" id="proyectos">
       <SectionHeading
-        eyebrow={data.eyebrow}
         title={data.title}
         description={data.description}
       />
@@ -24,17 +24,16 @@ export function FeaturedProjectsSection({
         {data.projects.map((project) => (
           <ProjectCard
             project={project}
-            conceptLabel={data.conceptLabel}
             actionLabel={data.cardActionLabel}
+            animationDuration={data.cardAnimationDuration}
             onSelect={onSelect}
             key={project.id}
           />
         ))}
       </div>
-      <p className="projects-section__notice">{data.conceptNotice}</p>
-      <button className="text-link text-link--secondary" type="button" onClick={onExplore}>
+      <Button className="projects-section__explore" type="button" onClick={onExplore}>
         {data.archiveButtonLabel}
-      </button>
+      </Button>
     </section>
   )
 }

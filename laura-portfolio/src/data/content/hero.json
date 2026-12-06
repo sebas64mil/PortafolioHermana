@@ -1,9 +1,12 @@
 {
-  "eyebrow": "PORTAFOLIO · BOGOTÁ",
   "name": "Laura Sofía Rincón Villamil",
   "discipline": "Estudiante de Cine y Televisión · Diseño Gráfico",
-  "frameCaption": "UNA MIRADA EN CONSTRUCCIÓN",
-  "backgroundImage": "/images/hero/hero-camera.png",
+  "backgroundImages": [
+    "/images/hero/hero-camera.png",
+    "/images/projects/luz-de-ensayo.png",
+    "/images/projects/entre-planos.png",
+    "/images/projects/fuera-de-campo.png"
+  ],
   "buttons": [
     { "label": "Ver proyectos", "target": "proyectos", "variant": "primary" },
     { "label": "Conóceme", "target": "sobre-mi", "variant": "secondary" }

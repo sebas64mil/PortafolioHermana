@@ -24,7 +24,10 @@ export function HomePage() {
   )
 
   return (
-    <PortfolioLayout site={portfolioContent.site}>
+    <PortfolioLayout
+      site={portfolioContent.site}
+      contact={portfolioContent.contact}
+    >
       <HeroSection data={portfolioContent.hero} />
       <AboutSection data={portfolioContent.about} />
       <FeaturedProjectsSection
@@ -42,7 +45,6 @@ export function HomePage() {
         <ProjectDialog
           project={activeProject}
           closeLabel={portfolioContent.site.closeLabel}
-          conceptNotice={portfolioContent.projects.conceptNotice}
           onClose={dialog.close}
         />
       )}

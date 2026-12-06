@@ -26,15 +26,11 @@ const fieldLabels: Record<string, string> = {
   wordmark: 'Firma',
   navigationLabel: 'Etiqueta de navegación',
   closeLabel: 'Etiqueta de cierre',
-  editorLabel: 'Acceso al editor',
-  editorPath: 'Ruta del editor',
   navigation: 'Navegación',
   label: 'Etiqueta',
   target: 'Destino',
-  eyebrow: 'Rótulo de sección',
   discipline: 'Disciplina',
-  frameCaption: 'Texto de encuadre',
-  backgroundImage: 'Imagen de fondo',
+  backgroundImages: 'Imágenes del Hero',
   buttons: 'Botones',
   variant: 'Estilo',
   title: 'Título',
@@ -42,16 +38,14 @@ const fieldLabels: Record<string, string> = {
   paragraphs: 'Párrafos',
   portrait: 'Fotografía',
   portraitAlt: 'Texto alternativo',
-  caption: 'Pie de foto',
   projects: 'Proyectos',
   number: 'Orden',
   category: 'Categoría',
   shortDescription: 'Descripción breve',
   image: 'Imagen de portada',
   imageAlt: 'Texto alternativo de imagen',
-  concept: 'Es un concepto',
-  conceptNotice: 'Aviso de conceptos',
-  conceptLabel: 'Etiqueta de concepto',
+  cardAnimationDuration: 'Velocidad de animación de tarjetas',
+  videoUrl: 'Enlace de video',
   cardActionLabel: 'Acción de tarjeta',
   archiveButtonLabel: 'Acceso a proyectos',
   items: 'Elementos',
@@ -62,12 +56,8 @@ const fieldLabels: Record<string, string> = {
   id: 'Identificador',
   value: 'Valor o usuario',
   href: 'Enlace',
-  icon: 'Icono',
-  group: 'Grupo',
-  unavailableLinkLabel: 'Etiqueta de enlace sin configurar',
-  logo: 'Logo',
+  symbol: 'Logo de herramienta',
   footer: 'Texto de pie de página',
-  backToTop: 'Enlace de inicio',
 }
 
 const blankEntries: Record<string, unknown> = {
@@ -83,9 +73,9 @@ const blankEntries: Record<string, unknown> = {
     description: '',
     image: '',
     imageAlt: '',
-    concept: false,
+    videoUrl: '',
   },
-  'tools.items': { name: '', logo: '' },
+  'tools.items': { name: '', symbol: 'davinciResolve' },
   'experience.items': {
     title: '',
     organization: '',
@@ -106,8 +96,6 @@ const blankEntries: Record<string, unknown> = {
     label: '',
     value: '',
     href: '',
-    icon: '',
-    group: 'direct',
   },
 }
 
@@ -163,12 +151,10 @@ export function inferImageBucket(
   if (currentValue.startsWith('/logos/tools/')) return 'logos/tools'
   if (currentValue.startsWith('/icons/')) return 'icons'
 
-  const field = path[path.length - 1]
-  if (field === 'backgroundImage') return 'images/hero'
+  const field = [...path].reverse().find((part) => typeof part === 'string')
+  if (field === 'backgroundImages') return 'images/hero'
   if (field === 'portrait') return 'images/profile'
   if (field === 'image') return 'images/projects'
-  if (field === 'logo') return 'logos/tools'
-  if (field === 'icon') return 'icons'
   return 'images/backgrounds'
 }
 
