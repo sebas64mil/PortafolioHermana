@@ -1,0 +1,110 @@
+/*
+ * Escenas: cada sección entra desde la oscuridad, permanece y sale.
+ * La permanencia es distancia de scroll (--scene-hold).
+ * Con movimiento reducido las secciones se muestran en flujo normal.
+ */
+.scene {
+  position: relative;
+  background: var(--color-background);
+}
+
+.scene__anchor {
+  position: absolute;
+  top: var(--scene-anchor, 0px);
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.scene__stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.scene__shade {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  background: var(--color-background);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scene__hold {
+  display: none;
+}
+
+/* La revelación anterior por CSS no se aplica dentro de las escenas. */
+.scene .page-section {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.hero-section__content {
+  animation: hero-content-in 1400ms ease both;
+}
+
+@keyframes hero-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene--hero {
+    --scene-hold: 70svh;
+  }
+
+  .scene--about {
+    --scene-hold: 430svh;
+    --scene-anchor: 100svh;
+  }
+
+  .scene--projects {
+    --scene-hold: 460svh;
+    --scene-anchor: 108svh;
+  }
+
+  .scene--tools {
+    --scene-hold: 90svh;
+    --scene-anchor: 10svh;
+  }
+
+  .scene--pinned .scene__stage {
+    position: sticky;
+    top: var(--scene-top, 0px);
+    min-height: 100svh;
+  }
+
+  .scene--pinned .scene__hold {
+    display: block;
+    height: var(--scene-hold);
+  }
+
+  .scene--tools .scene__stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .scene--journey {
+    padding-bottom: 20svh;
+  }
+
+  @media (max-width: 760px) {
+    .scene--about {
+      --scene-hold: 450svh;
+      --scene-anchor: 0px;
+    }
+
+    .scene--tools {
+      --scene-hold: 70svh;
+    }
+
+    .scene--journey {
+      padding-bottom: 8svh;
+    }
+  }
+}

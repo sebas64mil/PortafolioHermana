@@ -19,11 +19,18 @@ const toolSymbols = [
   'proTools',
   'word',
   'excel',
+  'powerpoint',
+  'photoshop',
+  'illustrator',
+  'afterEffects',
+  'figma',
+  'blender',
 ]
 
 const imageFields = new Set([
   'backgroundImages',
   'backgroundImage',
+  'images',
   'portrait',
   'image',
   'logo',
@@ -304,6 +311,9 @@ export function getPortfolioContentValidationErrors(value: unknown): string[] {
     errors,
   )
   if (experience) {
+    if (experience.images !== undefined) {
+      validateStringArray(experience.images, 'experience.images', errors)
+    }
     validateObjectArray(
       experience.items,
       'experience.items',

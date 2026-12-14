@@ -12,8 +12,8 @@ export const contentSections: Array<{
   { key: 'about', label: 'Sobre mí' },
   { key: 'projects', label: 'Proyectos destacados y todos los proyectos' },
   { key: 'tools', label: 'Herramientas y software' },
-  { key: 'experience', label: 'Experiencia laboral' },
-  { key: 'education', label: 'Formación académica' },
+  { key: 'experience', label: 'Trayectoria: experiencia y fotografías' },
+  { key: 'education', label: 'Trayectoria: formación académica' },
   { key: 'contact', label: 'Contacto y redes sociales' },
 ]
 
@@ -57,7 +57,9 @@ const fieldLabels: Record<string, string> = {
   id: 'Identificador',
   value: 'Valor o usuario',
   href: 'Enlace',
-  symbol: 'Icono predeterminado',
+  symbol: 'Icono',
+  network: 'Icono',
+  images: 'Fotografías (1.ª inicial, 2.ª tras el fundido)',
   logo: 'Logo personalizado',
   footer: 'Texto de pie de página',
 }
@@ -99,7 +101,24 @@ const blankEntries: Record<string, unknown> = {
     label: '',
     value: '',
     href: '',
+    network: '',
   },
+}
+
+/** Añade los campos opcionales que falten para que el editor los muestre. */
+export function withEditorFields(content: PortfolioContent): PortfolioContent {
+  const [first = '', second = ''] = content.experience.images ?? []
+  return {
+    ...content,
+    experience: { ...content.experience, images: [first, second] },
+    contact: {
+      ...content.contact,
+      items: content.contact.items.map((item) => ({
+        ...item,
+        network: item.network ?? '',
+      })),
+    },
+  }
 }
 
 export function getFieldLabel(key: string): string {
@@ -155,7 +174,7 @@ export function inferImageBucket(
   if (currentValue.startsWith('/icons/')) return 'icons'
 
   const field = [...path].reverse().find((part) => typeof part === 'string')
-  if (field === 'backgroundImages') return 'images/hero'
+  if (field === 'backgroundImages' || field === 'images') return 'images/hero'
   if (field === 'portrait') return 'images/profile'
   if (field === 'image') return 'images/projects'
   if (field === 'logo') return 'logos/tools'

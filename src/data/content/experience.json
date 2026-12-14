@@ -1,6 +1,10 @@
 {
   "title": "Una ruta de aprendizaje",
   "description": "Formación y experiencias que siguen dando forma a mi camino.",
+  "images": [
+    "/images/hero/ImageLaura6.jpeg",
+    "/images/hero/ImageLaura4.jpeg"
+  ],
   "items": [
     {
       "title": "Vendedora y administradora",

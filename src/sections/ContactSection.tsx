@@ -9,13 +9,13 @@ interface ContactSectionProps {
 
 export function ContactSection({ data }: ContactSectionProps) {
   return (
-    <section className="page-section contact-section" id="contacto">
+    <section className="page-section contact-section">
       <BackgroundPattern />
       <div className="contact-section__layout">
-        <div className="contact-section__copy">
-          <SectionHeading title={data.title} description={data.description} />
+        <SectionHeading title={data.title} description={data.description} />
+        <div data-reveal>
+          <SocialLinks items={data.items} />
         </div>
-        <SocialLinks items={data.items} />
       </div>
     </section>
   )

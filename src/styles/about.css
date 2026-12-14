@@ -1,0 +1,169 @@
+/* Sobre mí – Figma 48:3715 (escritorio, 1440×811) y 52:3844 (móvil, 390×811) */
+.about {
+  /* --u: un píxel del diseño de Figma a 1440×811. */
+  --u: max(min(100vw / 1440, 100svh / 811), 0.75px);
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--color-primary-200) 20%, var(--color-background)),
+    var(--color-background) 72%
+  );
+}
+
+.about__inner {
+  display: contents;
+}
+
+.about__copy {
+  position: absolute;
+  z-index: 1;
+  top: calc(50% + 21 * var(--u));
+  left: max(var(--spacing-m), 58 * var(--u));
+  display: flex;
+  width: max(300px, 397 * var(--u));
+  flex-direction: column;
+  gap: calc(15 * var(--u));
+  text-shadow: 0 1px 8px var(--color-background), 0 0 3px var(--color-background);
+  transform: translateY(-50%);
+}
+
+.about__title {
+  color: var(--color-primary-100);
+  font: 700 calc(96 * var(--u)) / 0.8 var(--font-display);
+}
+
+.about__lead {
+  color: var(--color-primary-100);
+  font-size: max(13px, 18 * var(--u));
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.about__paragraph {
+  color: var(--color-neutral-200);
+  font-size: max(11.5px, 14 * var(--u));
+  line-height: 1.5;
+}
+
+.about__stage {
+  position: absolute;
+  inset: 0;
+}
+
+/* La imagen va entera (sin recorte propio); solo la limita la pantalla. */
+.about__lens {
+  position: absolute;
+  top: calc(50% - 681 * var(--u));
+  left: calc(-1151 * var(--u));
+  width: calc(2674 * var(--u));
+  height: calc(1504 * var(--u));
+  pointer-events: none;
+}
+
+.about__lens-motion {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 49.7%;
+}
+
+.about__lens-image {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  animation: lens-spin 40s linear infinite;
+  transform-origin: 50% 49.7%;
+}
+
+.about__portrait {
+  position: absolute;
+  top: calc(50% + 30 * var(--u));
+  left: 60.14%;
+  width: calc(475 * var(--u));
+  aspect-ratio: 475 / 536;
+  border-radius: var(--radius-3xl);
+  object-fit: cover;
+  translate: 0 -50%;
+}
+
+@keyframes lens-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .about {
+    --u: calc(min(100vw, 480px) / 390);
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .about__inner {
+    display: block;
+    padding-bottom: var(--spacing-m);
+  }
+
+  .about__copy {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: calc(346 * var(--u));
+    max-width: calc(100% - var(--spacing-2xl));
+    margin-inline: auto;
+    padding-top: calc(46 * var(--u));
+    gap: 15px;
+    transform: none;
+  }
+
+  .about__title {
+    font-size: calc(96 * var(--u));
+  }
+
+  .about__lead {
+    font-size: 18px;
+  }
+
+  .about__paragraph {
+    font-size: var(--text-body);
+    line-height: var(--line-body);
+  }
+
+  .about__stage {
+    position: relative;
+    width: calc(390 * var(--u));
+    height: calc(540 * var(--u));
+    margin: 0 auto;
+  }
+
+  /* La fotografía ocupa el cristal de la lente (Figma 52:3844, algo más arriba). */
+  .about__lens {
+    top: calc(-40 * var(--u));
+    left: calc(-131 * var(--u));
+    width: calc(653 * var(--u));
+    height: calc(661 * var(--u));
+  }
+
+  .about__lens-image {
+    object-fit: cover;
+  }
+
+  .about__portrait {
+    top: calc(123 * var(--u));
+    left: calc(29.5 * var(--u));
+    width: calc(332 * var(--u));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: none;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  /* Una sola pantalla fija; el contenido sube para mostrar la lente. */
+  .about {
+    height: 100svh;
+    min-height: 0;
+  }
+}

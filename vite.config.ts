@@ -56,6 +56,7 @@ const selectableImageExtensions = new Set([
 const imageFields = new Set([
   'backgroundImages',
   'backgroundImage',
+  'images',
   'portrait',
   'image',
   'logo',

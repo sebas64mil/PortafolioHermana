@@ -1,48 +1,69 @@
+import type { CSSProperties } from 'react'
+import { TicketCard } from '../components/ui/TicketCard'
 import type { ToolsContent } from '../types/content'
-import { FaFileExcel, FaFileWord } from 'react-icons/fa6'
-import type { IconType } from 'react-icons'
-import { SiDavinciresolve, SiProtools } from 'react-icons/si'
-import { TbBrandAdobePremiere } from 'react-icons/tb'
-import { SectionHeading } from '../components/ui/SectionHeading'
-
-const toolIcons: Record<ToolsContent['items'][number]['symbol'], IconType> = {
-  davinciResolve: SiDavinciresolve,
-  premierePro: TbBrandAdobePremiere,
-  proTools: SiProtools,
-  word: FaFileWord,
-  excel: FaFileExcel,
-}
+import { toolIcons } from '../utils/brandIcons'
+import '../styles/tools.css'
 
 interface ToolsSectionProps {
   data: ToolsContent
 }
 
 export function ToolsSection({ data }: ToolsSectionProps) {
+  const count = data.items.length
+  // Copias suficientes para que el recorrido continuo no deje huecos.
+  const copies = Math.max(3, Math.ceil(8 / Math.max(count, 1)))
+
+  // La segunda fila empieza a mitad de la lista para no repetir a la primera.
+  const offset = Math.ceil(count / 2)
+  const rows = [
+    { side: 'right' as const, items: data.items },
+    {
+      side: 'left' as const,
+      items: [...data.items.slice(offset), ...data.items.slice(0, offset)],
+    },
+  ]
+
+  const rowStyle = { '--copies': copies, '--count': count } as CSSProperties
+
   return (
-    <section className="page-section tools-section" id="herramientas">
-      <SectionHeading
-        title={data.title}
-        description={data.description}
-      />
-      <div className="tools-grid">
-        {data.items.map((item) => {
-          const Icon = toolIcons[item.symbol]
-          return (
-            <div className="tool-item" key={item.name}>
-              {item.logo ? (
-                <img className="tool-item__icon" src={item.logo} alt="" />
-              ) : (
-                <Icon
-                  className="tool-item__icon"
-                  aria-hidden="true"
-                  focusable="false"
-                />
-              )}
-              <span>{item.name}</span>
-            </div>
-          )
-        })}
-      </div>
+    <section className="tools" aria-labelledby="tools-title">
+      <h2 className="visually-hidden" id="tools-title">
+        {data.title}
+      </h2>
+      <ul className="visually-hidden">
+        {data.items.map((item) => (
+          <li key={item.name}>{item.name}</li>
+        ))}
+      </ul>
+      {count > 0 &&
+        rows.map((row) => (
+          <div
+            className={`tools__row tools__row--${row.side}`}
+            aria-hidden="true"
+            style={rowStyle}
+            key={row.side}
+          >
+            {Array.from({ length: copies }, (_, copy) =>
+              row.items.map((item) => {
+                const { Icon, color } = toolIcons[item.symbol]
+                return (
+                  <TicketCard
+                    name={item.name}
+                    side={row.side}
+                    repeated={copy > 0}
+                    key={`${copy}-${item.name}`}
+                  >
+                    {item.logo ? (
+                      <img src={item.logo} alt="" />
+                    ) : (
+                      <Icon color={color} focusable="false" />
+                    )}
+                  </TicketCard>
+                )
+              }),
+            )}
+          </div>
+        ))}
     </section>
   )
 }

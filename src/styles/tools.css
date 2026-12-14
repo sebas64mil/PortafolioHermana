@@ -1,0 +1,139 @@
+/* Tecnologías – Figma 53:4031 (1440×483) y 57:9823 (390×407) */
+.tools {
+  --u: min(calc(100cqw / 1440), 1.2px);
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--color-background);
+}
+
+/*
+ * Recorrido continuo, sin depender del scroll: cada fila avanza el ancho de
+ * una copia de la lista. Arriba hacia la derecha, abajo hacia la izquierda.
+ */
+.tools__row {
+  position: relative;
+  display: flex;
+  width: max-content;
+  gap: calc(32 * var(--u));
+  animation: tools-marquee calc(var(--count) * 9s) linear infinite;
+}
+
+.tools__row--right {
+  margin-top: calc(23 * var(--u));
+  left: calc(-200 * var(--u));
+  animation-direction: reverse;
+}
+
+.tools__row--left {
+  margin-block: calc(31 * var(--u)) calc(53 * var(--u));
+  left: calc(-372 * var(--u));
+}
+
+@keyframes tools-marquee {
+  to {
+    transform: translateX(
+      calc((-100% - var(--tools-gap, 32) * var(--u)) / var(--copies))
+    );
+  }
+}
+
+.ticket {
+  position: relative;
+  width: calc(428 * var(--u));
+  height: calc(188 * var(--u));
+  flex: 0 0 auto;
+  container-type: inline-size;
+}
+
+.ticket__art {
+  width: 100%;
+  height: 100%;
+}
+
+.ticket__name,
+.ticket__logo {
+  position: absolute;
+  top: 50%;
+  translate: -50% -50%;
+}
+
+.ticket__name {
+  left: 34.3%;
+  width: 46%;
+  color: var(--color-primary-100);
+  font-size: 8.4cqw;
+  font-weight: 600;
+  line-height: 0.9;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.ticket__logo {
+  left: 77%;
+  display: grid;
+  width: 15.2%;
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+.ticket__logo img,
+.ticket__logo svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ticket--left .ticket__name {
+  left: 65%;
+}
+
+.ticket--left .ticket__logo {
+  left: 23%;
+}
+
+@media (max-width: 760px) {
+  .tools {
+    --tools-gap: 20;
+    --u: min(calc(100cqw / 390), 1.4px);
+  }
+
+  .tools__row {
+    gap: calc(20 * var(--u));
+  }
+
+  .tools__row--right {
+    margin-top: calc(52 * var(--u));
+    left: calc(-120 * var(--u));
+  }
+
+  .tools__row--left {
+    margin-block: calc(44 * var(--u)) calc(45 * var(--u));
+    left: calc(-232 * var(--u));
+  }
+
+  .ticket {
+    width: calc(302 * var(--u));
+    height: calc(133 * var(--u));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools__row {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: var(--spacing-m);
+    animation: none;
+  }
+
+  .tools__row--right,
+  .tools__row--left {
+    left: 0;
+    margin-block: var(--spacing-2xl);
+  }
+
+  .tools__row--left,
+  .ticket--repeated {
+    display: none;
+  }
+}

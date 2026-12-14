@@ -1,0 +1,85 @@
+/* Trayectoria: tarjetas en vertical; en escritorio, junto a una foto fija. */
+.journey-section .journey-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: visible;
+  padding: 0;
+}
+
+.journey-section .journey-item {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: var(--spacing-xl);
+  padding-bottom: var(--spacing-2xl);
+}
+
+.journey-section .journey-item:not(:last-child)::after {
+  top: 40px;
+  right: auto;
+  bottom: 0;
+  left: 20px;
+  width: var(--stroke-s);
+  height: auto;
+}
+
+.journey-section .journey-item__card {
+  min-height: 0;
+}
+
+@media (max-width: 760px) {
+  .journey-section .journey-item {
+    min-height: 34svh;
+    gap: var(--spacing-m);
+  }
+}
+.journey-layout {
+  width: 100%;
+  min-width: 0;
+}
+
+.journey-media {
+  display: none;
+}
+
+@media (min-width: 761px) {
+  .journey-layout--with-media {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--spacing-6xl);
+  }
+
+  .journey-layout--with-media .journey-media {
+    position: sticky;
+    top: 10svh;
+    display: block;
+    height: 80svh;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+  }
+
+  .journey-media__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .journey-media__image--next {
+    object-position: 30% center;
+  }
+
+  .journey-section .journey-item {
+    min-height: 44svh;
+    padding-bottom: 0;
+  }
+}
+
+/* Sin movimiento se muestra solo la primera foto. */
+@media (prefers-reduced-motion: reduce) {
+  .journey-media__image--next {
+    display: none;
+  }
+}

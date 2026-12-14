@@ -1,52 +1,50 @@
 import type { CSSProperties } from 'react'
-import {
-  FaBehance,
-  FaEnvelope,
-  FaLink,
-  FaInstagram,
-  FaLinkedinIn,
-  FaPhone,
-} from 'react-icons/fa6'
-import type { IconType } from 'react-icons'
 import type { ContactContent } from '../../types/content'
+import { getSocialIcon } from '../../utils/brandIcons'
 
 interface SocialLinksProps {
   items: ContactContent['items']
 }
 
-const socialIcons: Record<string, IconType> = {
-  instagram: FaInstagram,
-  linkedin: FaLinkedinIn,
-  behance: FaBehance,
-}
+/** Cada círculo admite como máximo cuatro redes; la quinta abre uno nuevo. */
+const MAX_PER_CIRCLE = 4
+const SIZE = 240
 
 export function SocialLinks({ items }: SocialLinksProps) {
   const activeItems = items.filter((item) => item.href.trim() !== '')
   if (activeItems.length === 0) return null
-  const size = 240
+
+  const circles = Array.from(
+    { length: Math.ceil(activeItems.length / MAX_PER_CIRCLE) },
+    (_, index) =>
+      activeItems.slice(index * MAX_PER_CIRCLE, (index + 1) * MAX_PER_CIRCLE),
+  )
 
   return (
     <div
-      className={`social-links social-links--${activeItems.length}`}
+      className="social-circles"
       role="group"
       aria-label="Redes sociales y correo"
     >
-      {activeItems.map((item, index) => {
-        const Icon =
-          socialIcons[item.id] ??
-          (item.href.startsWith('mailto:')
-            ? FaEnvelope
-            : item.href.startsWith('tel:')
-              ? FaPhone
-              : FaLink)
+      {circles.map((circle) => (
+        <SocialCircle items={circle} key={circle[0].id} />
+      ))}
+    </div>
+  )
+}
+
+function SocialCircle({ items }: SocialLinksProps) {
+  return (
+    <div className={`social-links social-links--${items.length}`}>
+      {items.map((item, index) => {
+        const Icon = getSocialIcon(item)
+        // Con cuatro redes la rejilla CSS forma los cuadrantes.
         const iconPosition =
-          activeItems.length === 4
-            ? undefined
-            : getIconPosition(index, activeItems.length, size)
+          items.length === 4 ? undefined : getIconPosition(index, items.length)
         const style: CSSProperties =
-          activeItems.length === 4
+          items.length === 4
             ? {}
-            : { clipPath: getSectorClipPath(index, activeItems.length, size) }
+            : { clipPath: getSectorClipPath(index, items.length) }
 
         return (
           <a
@@ -68,31 +66,27 @@ export function SocialLinks({ items }: SocialLinksProps) {
   )
 }
 
-function getIconPosition(
-  index: number,
-  count: number,
-  size: number,
-): CSSProperties {
+function getIconPosition(index: number, count: number): CSSProperties {
   if (count === 1) {
-    return { left: size / 2, top: size / 2 }
+    return { left: SIZE / 2, top: SIZE / 2 }
   }
   const startAngle = count === 2 ? 90 : -90
   const angle = ((startAngle + (index + 0.5) * (360 / count)) * Math.PI) / 180
-  const radius = size * 0.29
+  const radius = SIZE * 0.29
 
   return {
-    left: size / 2 + Math.cos(angle) * radius,
-    top: size / 2 + Math.sin(angle) * radius,
+    left: SIZE / 2 + Math.cos(angle) * radius,
+    top: SIZE / 2 + Math.sin(angle) * radius,
   }
 }
 
-function getSectorClipPath(index: number, count: number, size: number): string {
+function getSectorClipPath(index: number, count: number): string {
   if (count === 1) return 'circle(50% at 50% 50%)'
 
-  const center = size / 2
+  const center = SIZE / 2
   const startAngle = count === 2 ? 90 : -90
   const segment = 360 / count
-  const gap = count > 4 ? 1 : 1.5
+  const gap = 1.5
   const start = ((startAngle + index * segment + gap / 2) * Math.PI) / 180
   const end = ((startAngle + (index + 1) * segment - gap / 2) * Math.PI) / 180
   const startX = center + Math.cos(start) * center

@@ -14,11 +14,13 @@ import {
   getFieldLabel,
   inferImageBucket,
   updateValueAtPath,
+  withEditorFields,
 } from '../utils/editorContent'
 import type {
   ContentPath,
   ContentSectionKey,
 } from '../utils/editorContent'
+import { socialIcons, toolIcons } from '../utils/brandIcons'
 import '../styles/editor.css'
 
 interface ApiResponse {
@@ -31,6 +33,26 @@ interface ApiResponse {
 
 interface EditorPageProps {
   initialSection?: ContentSectionKey
+}
+
+const selectOptions: Record<string, Array<[string, string]>> = {
+  variant: [
+    ['primary', 'Principal'],
+    ['secondary', 'Secundario'],
+  ],
+  symbol: Object.entries(toolIcons).map(([key, { label }]) => [key, label]),
+  network: [
+    ['', 'Automático (según el enlace)'],
+    ...Object.entries(socialIcons).map(
+      ([key, { label }]): [string, string] => [key, label],
+    ),
+  ],
+  cardAnimationDuration: [
+    ['500ms', 'Rápida · 0,5 s'],
+    ['800ms', 'Elegante · 0,8 s'],
+    ['1100ms', 'Lenta · 1,1 s'],
+    ['1400ms', 'Muy lenta · 1,4 s'],
+  ],
 }
 
 const editableImageTypes = new Set([
@@ -49,10 +71,10 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
   } = usePortfolioContent()
   const [section, setSection] = useState<ContentSectionKey>(initialSection)
   const [savedContent, setSavedContent] = useState<PortfolioContent | null>(
-    () => (import.meta.env.DEV ? null : currentContent),
+    () => (import.meta.env.DEV ? null : withEditorFields(currentContent)),
   )
   const [draft, setDraft] = useState<PortfolioContent | null>(
-    () => (import.meta.env.DEV ? null : currentContent),
+    () => (import.meta.env.DEV ? null : withEditorFields(currentContent)),
   )
   const [jsonOverride, setJsonOverride] = useState<{
     section: ContentSectionKey
@@ -141,7 +163,7 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
               signal,
             }),
           )
-        : currentContent
+        : withEditorFields(currentContent)
       setSavedContent(content)
       setDraft(content)
       setJsonOverride(null)
@@ -541,31 +563,8 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
       )
     }
 
-    if (
-      field === 'variant' ||
-      field === 'symbol' ||
-      field === 'cardAnimationDuration'
-    ) {
-      const options =
-        field === 'variant'
-          ? [
-              ['primary', 'Principal'],
-              ['secondary', 'Secundario'],
-            ]
-          : field === 'symbol'
-            ? [
-              ['davinciResolve', 'DaVinci Resolve'],
-              ['premierePro', 'Adobe Premiere Pro'],
-              ['proTools', 'Pro Tools'],
-              ['word', 'Microsoft Word'],
-              ['excel', 'Microsoft Excel'],
-            ]
-            : [
-                ['500ms', 'Rápida · 0,5 s'],
-                ['800ms', 'Elegante · 0,8 s'],
-                ['1100ms', 'Lenta · 1,1 s'],
-                ['1400ms', 'Muy lenta · 1,4 s'],
-              ]
+    const options = selectOptions[field]
+    if (options) {
       return (
         <label className="editor-field" htmlFor={inputId} key={key}>
           <span>{label}</span>
@@ -586,6 +585,7 @@ export function EditorPage({ initialSection = 'site' }: EditorPageProps) {
 
     const isImage = [
       'backgroundImages',
+      'images',
       'portrait',
       'image',
       'logo',
@@ -931,7 +931,7 @@ async function requestApi(
 
 function requireContent(payload: ApiResponse): PortfolioContent {
   assertPortfolioContent(payload.content)
-  return payload.content
+  return withEditorFields(payload.content)
 }
 
 function requireImageList(payload: ApiResponse): string[] {
@@ -959,7 +959,7 @@ function saveBrowserContent(content: PortfolioContent): PortfolioContent {
 
 function restoreBrowserContent(): PortfolioContent {
   window.localStorage.removeItem(browserContentStorageKey)
-  return portfolioContent
+  return withEditorFields(portfolioContent)
 }
 
 function getErrorMessage(error: unknown, fallback: string): string {

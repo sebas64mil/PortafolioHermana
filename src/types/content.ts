@@ -74,10 +74,18 @@ export type ToolSymbol =
   | 'proTools'
   | 'word'
   | 'excel'
+  | 'powerpoint'
+  | 'photoshop'
+  | 'illustrator'
+  | 'afterEffects'
+  | 'figma'
+  | 'blender'
 
 export interface ExperienceContent {
   title: string
   description: string
+  /** Fotos verticales de la columna fija en escritorio. */
+  images?: string[]
   items: Array<{
     title: string
     organization: string
@@ -106,6 +114,8 @@ export interface ContactContent {
     label: string
     value: string
     href: string
+    /** Icono elegido; vacío o ausente se deduce del enlace. */
+    network?: string
   }>
 }
 

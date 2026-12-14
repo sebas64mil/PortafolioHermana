@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { usePortfolioContent } from '../hooks/usePortfolioContent'
 import { ProjectDialog } from '../components/ui/ProjectDialog'
 import { useProjectDialog } from '../hooks/useProjectDialog'
+import { Scene } from '../components/graphics/Scene'
 import { PortfolioLayout } from '../layouts/PortfolioLayout'
 import { AboutSection } from '../sections/AboutSection'
 import { ContactSection } from '../sections/ContactSection'
@@ -28,18 +29,30 @@ export function HomePage() {
       site={content.site}
       contact={content.contact}
     >
-      <HeroSection data={content.hero} />
-      <AboutSection data={content.about} />
-      <FeaturedProjectsSection
-        data={content.projects}
-        onSelect={dialog.openProject}
-      />
-      <ToolsSection data={content.tools} />
-      <JourneySection
-        education={content.education}
-        experience={content.experience}
-      />
-      <ContactSection data={content.contact} />
+      <Scene name="hero" pinned>
+        <HeroSection data={content.hero} />
+      </Scene>
+      <Scene name="about" id="sobre-mi" pinned>
+        <AboutSection data={content.about} />
+      </Scene>
+      <Scene name="projects" id="proyectos" pinned>
+        <FeaturedProjectsSection
+          data={content.projects}
+          onSelect={dialog.openProject}
+        />
+      </Scene>
+      <Scene name="tools" id="herramientas" pinned>
+        <ToolsSection data={content.tools} />
+      </Scene>
+      <Scene name="journey" id="trayectoria">
+        <JourneySection
+          education={content.education}
+          experience={content.experience}
+        />
+      </Scene>
+      <Scene name="contact" id="contacto">
+        <ContactSection data={content.contact} />
+      </Scene>
       {activeProject && (
         <ProjectDialog
           project={activeProject}

@@ -1,33 +1,122 @@
+/*
+ * Design System – Tokens
+ * Base visual del proyecto. Usa estos tokens antes de introducir valores nuevos.
+ */
 :root {
   color-scheme: dark;
-  --color-background: #060606;
-  --color-primary-100: #f2e8ed;
-  --color-primary-200: #e7d1dc;
-  --color-primary-300: #d0a7ba;
-  --color-primary-400: #ad6989;
-  --color-primary-500: #8c3b61;
-  --color-primary-600: #763250;
-  --color-primary-700: #602941;
-  --color-primary-800: #492032;
+
+  /* Primary: identidad visual y elementos destacados */
+  --color-primary-100: #f5e5e8;
+  --color-primary-200: #ebcbd2;
+  --color-primary-300: #dfaeb9;
+  --color-primary-400: #d392a1;
+  --color-primary-500: #c77c8d;
+  --color-primary-600: #ad6477;
+  --color-primary-700: #905263;
+  --color-primary-800: #71404f;
+  --color-primary-900: #52303b;
+  --color-primary-alpha-10: #dfaeb91a;
+  --color-primary-alpha-50: #dfaeb980;
+
+  /* Secondary: contraste y elementos complementarios */
+  --color-secondary-100: #c8cdd8;
+  --color-secondary-200: #adb4c5;
+  --color-secondary-300: #919ab1;
+  --color-secondary-400: #76819e;
+  --color-secondary-500: #5f6a86;
+  --color-secondary-600: #4b546a;
+  --color-secondary-700: #383e4f;
+  --color-secondary-800: #242933;
+  --color-secondary-900: #111318;
+  --color-secondary-alpha-10: #1113181a;
+  --color-secondary-alpha-50: #11131880;
+
+  /* Neutral: estructura general y legibilidad */
+  --color-neutral-100: #eaeaea;
   --color-neutral-200: #cdcdcd;
+  --color-neutral-300: #b1b1b1;
+  --color-neutral-400: #949494;
   --color-neutral-500: #787878;
+  --color-neutral-600: #5b5b5b;
   --color-neutral-700: #3f3f3f;
-  --color-accent-soft: rgb(173 105 137 / 10%);
-  --spacing-1: 4px;
-  --spacing-2: 8px;
-  --spacing-3: 12px;
-  --spacing-4: 16px;
-  --spacing-5: 20px;
-  --spacing-6: 24px;
-  --spacing-8: 32px;
-  --spacing-10: 40px;
-  --spacing-14: 56px;
-  --spacing-16: 64px;
-  --spacing-20: 80px;
-  --radius-small: 6px;
-  --radius-medium: 8px;
-  --border-subtle: 1px solid var(--color-neutral-700);
+  --color-neutral-800: #222222;
+  --color-neutral-900: #060606;
+  --color-neutral-alpha-10: #0606061a;
+
+  /* Tertiary: superficies y elementos secundarios */
+  --color-tertiary-100: #e9e9eb;
+  --color-tertiary-200: #d2d2d6;
+  --color-tertiary-300: #bcbcc2;
+  --color-tertiary-400: #a5a5ad;
+  --color-tertiary-500: #8e8e98;
+  --color-tertiary-600: #777782;
+  --color-tertiary-700: #61616b;
+  --color-tertiary-800: #4c4c53;
+  --color-tertiary-900: #37373c;
+  --color-tertiary-alpha-10: #a5a5ad1a;
+  --color-tertiary-alpha-50: #a5a5ad80;
+
+  /* Red: errores */
+  --color-red-100: #fb3748;
+  --color-red-200: #d00416;
+  --color-red-alpha-10: #fb37481a;
+
+  /* Yellow: advertencias */
+  --color-yellow-100: #ffdb43;
+  --color-yellow-200: #dfb400;
+  --color-yellow-alpha-10: #ffdb431a;
+
+  /* Green: confirmaciones y éxito */
+  --color-green-100: #84ebb4;
+  --color-green-200: #1fc16b;
+  --color-green-alpha-10: #1fc16b1a;
+
+  /* Spacing: gap, padding, margin */
+  --spacing-3xs: 2px;
+  --spacing-2xs: 4px;
+  --spacing-xs: 8px;
+  --spacing-s: 12px;
+  --spacing-m: 16px;
+  --spacing-l: 20px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 40px;
+  --spacing-4xl: 48px;
+  --spacing-5xl: 56px;
+  --spacing-6xl: 64px;
+  --spacing-7xl: 72px;
+  --spacing-8xl: 80px;
+  --spacing-9xl: 96px;
+
+  /* Radius */
+  --radius-none: 0px;
+  --radius-2xs: 2px;
+  --radius-xs: 4px;
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius-l: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-4xl: 24px;
+  --radius-5xl: 28px;
+  --radius-6xl: 32px;
+  --radius-7xl: 36px;
+  --radius-8xl: 40px;
+  --radius-full: 999px;
+
+  /* Stroke: grosor de bordes y líneas */
+  --stroke-s: 1px;
+  --stroke-m: 2px;
+  --stroke-l: 4px;
+  --stroke-xl: 6px;
+  --stroke-2xl: 8px;
+  --stroke-3xl: 10px;
+
+  /* Semánticos y de layout del proyecto */
+  --color-background: var(--color-neutral-900);
+  --border-subtle: var(--stroke-s) solid var(--color-neutral-700);
   --content-width: 1280px;
-  --section-padding: 64px;
+  --section-padding: var(--spacing-6xl);
   --shadow-dialog: 0 24px 80px rgb(0 0 0 / 55%);
 }

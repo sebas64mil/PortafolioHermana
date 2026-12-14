@@ -6,31 +6,36 @@
       "id": "instagram",
       "label": "Instagram",
       "value": "@lauris.13",
-      "href": "https://www.instagram.com/lauris.13/"
+      "href": "https://www.instagram.com/lauris.13/",
+      "network": "instagram"
     },
     {
       "id": "linkedin",
       "label": "LinkedIn",
       "value": "",
-      "href": ""
+      "href": "",
+      "network": "linkedin"
     },
     {
       "id": "behance",
       "label": "Behance",
       "value": "",
-      "href": ""
+      "href": "",
+      "network": "behance"
     },
     {
       "id": "email-main",
       "label": "Correo electrónico",
       "value": "laurasorivi@gmail.com",
-      "href": "mailto:laurasorivi@gmail.com"
+      "href": "mailto:laurasorivi@gmail.com",
+      "network": "email"
     },
     {
       "id": "phone",
       "label": "Teléfono",
       "value": "+57 301 468 4800",
-      "href": "tel:+573014684800"
+      "href": "tel:+573014684800",
+      "network": "phone"
     }
   ]
 }
