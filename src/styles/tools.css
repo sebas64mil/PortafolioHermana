@@ -6,6 +6,31 @@
   background: var(--color-background);
 }
 
+/* El tamaño sigue al ancho para que el título quede siempre en una línea. */
+.tools__title {
+  padding: var(--spacing-2xl) var(--spacing-m) var(--spacing-s);
+  color: var(--color-primary-100);
+  font: 700 clamp(32px, 14cqw, 96px) / 1 var(--font-display);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tools__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Los iconos de relleno y los de trazo usan el mismo degradado. */
+.ticket__logo svg[fill='currentColor'] {
+  fill: url(#tools-icon-gradient);
+  stroke: none;
+}
+
+.ticket__logo svg[fill='none'] {
+  stroke: url(#tools-icon-gradient);
+}
+
 /*
  * Recorrido continuo, sin depender del scroll: cada fila avanza el ancho de
  * una copia de la lista. Arriba hacia la derecha, abajo hacia la izquierda.

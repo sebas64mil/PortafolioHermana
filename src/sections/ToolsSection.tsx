@@ -27,9 +27,23 @@ export function ToolsSection({ data }: ToolsSectionProps) {
 
   return (
     <section className="tools" aria-labelledby="tools-title">
-      <h2 className="visually-hidden" id="tools-title">
+      <h2 className="tools__title" id="tools-title" data-reveal>
         {data.title}
       </h2>
+      {/* Degradado de los botones principales, compartido por los iconos. */}
+      <svg className="tools__defs" aria-hidden="true" focusable="false">
+        <linearGradient
+          id="tools-icon-gradient"
+          gradientUnits="userSpaceOnUse"
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="100%"
+        >
+          <stop offset="0%" stopColor="var(--color-primary-200)" />
+          <stop offset="100%" stopColor="var(--color-primary-400)" />
+        </linearGradient>
+      </svg>
       <ul className="visually-hidden">
         {data.items.map((item) => (
           <li key={item.name}>{item.name}</li>
@@ -45,7 +59,7 @@ export function ToolsSection({ data }: ToolsSectionProps) {
           >
             {Array.from({ length: copies }, (_, copy) =>
               row.items.map((item) => {
-                const { Icon, color } = toolIcons[item.symbol]
+                const { Icon } = toolIcons[item.symbol]
                 return (
                   <TicketCard
                     name={item.name}
@@ -56,7 +70,7 @@ export function ToolsSection({ data }: ToolsSectionProps) {
                     {item.logo ? (
                       <img src={item.logo} alt="" />
                     ) : (
-                      <Icon color={color} focusable="false" />
+                      <Icon focusable="false" />
                     )}
                   </TicketCard>
                 )

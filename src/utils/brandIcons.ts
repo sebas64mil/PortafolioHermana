@@ -29,19 +29,19 @@ import type { ContactContent, ToolSymbol } from '../types/content'
 /** Iconos de React Icons para los tiquetes; también alimentan el editor. */
 export const toolIcons: Record<
   ToolSymbol,
-  { label: string; Icon: IconType; color: string }
+  { label: string; Icon: IconType }
 > = {
-  davinciResolve: { label: 'DaVinci Resolve', Icon: SiDavinciresolve, color: '#62b8f0' },
-  premierePro: { label: 'Adobe Premiere Pro', Icon: TbBrandAdobePremiere, color: '#ea77ff' },
-  proTools: { label: 'Pro Tools', Icon: SiProtools, color: '#7acb10' },
-  word: { label: 'Microsoft Word', Icon: FaFileWord, color: '#4f8fe8' },
-  excel: { label: 'Microsoft Excel', Icon: FaFileExcel, color: '#2fb574' },
-  powerpoint: { label: 'Microsoft PowerPoint', Icon: FaFilePowerpoint, color: '#e8724a' },
-  photoshop: { label: 'Adobe Photoshop', Icon: TbBrandAdobePhotoshop, color: '#31a8ff' },
-  illustrator: { label: 'Adobe Illustrator', Icon: TbBrandAdobeIllustrator, color: '#ff9a00' },
-  afterEffects: { label: 'Adobe After Effects', Icon: TbBrandAdobeAfterEffect, color: '#9999ff' },
-  figma: { label: 'Figma', Icon: TbBrandFigma, color: '#f5e5e8' },
-  blender: { label: 'Blender', Icon: SiBlender, color: '#f5792a' },
+  davinciResolve: { label: 'DaVinci Resolve', Icon: SiDavinciresolve },
+  premierePro: { label: 'Adobe Premiere Pro', Icon: TbBrandAdobePremiere },
+  proTools: { label: 'Pro Tools', Icon: SiProtools },
+  word: { label: 'Microsoft Word', Icon: FaFileWord },
+  excel: { label: 'Microsoft Excel', Icon: FaFileExcel },
+  powerpoint: { label: 'Microsoft PowerPoint', Icon: FaFilePowerpoint },
+  photoshop: { label: 'Adobe Photoshop', Icon: TbBrandAdobePhotoshop },
+  illustrator: { label: 'Adobe Illustrator', Icon: TbBrandAdobeIllustrator },
+  afterEffects: { label: 'Adobe After Effects', Icon: TbBrandAdobeAfterEffect },
+  figma: { label: 'Figma', Icon: TbBrandFigma },
+  blender: { label: 'Blender', Icon: SiBlender },
 }
 
 export const socialIcons: Record<string, { label: string; Icon: IconType }> = {
